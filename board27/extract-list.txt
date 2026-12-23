@@ -1,0 +1,4 @@
+00 bus=ahb,qmi-chip-id=0,qmi-board-id=255 131072
+01 bus=ahb,qmi-chip-id=0,qmi-board-id=32 131072
+02 bus=ahb,qmi-chip-id=0,qmi-board-id=36 131072
+03 bus=ahb,qmi-chip-id=0,qmi-board-id=35 131072

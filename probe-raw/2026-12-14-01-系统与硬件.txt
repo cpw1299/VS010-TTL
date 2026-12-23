@@ -1,0 +1,1965 @@
+
+==============================================================================
+[SYS] openwrt_release
+$ cat /etc/openwrt_release; echo; cat /etc/openwrt_version 2>/dev/null
+------------------------------------------------------------------------------
+DISTRIB_ID='OpenWrt'
+DISTRIB_RELEASE='SNAPSHOT'
+DISTRIB_REVISION='r39247-4c0619be56'
+DISTRIB_TARGET='qualcommax/ipq50xx'
+DISTRIB_ARCH='aarch64_cortex-a53'
+DISTRIB_DESCRIPTION='OpenWrt SNAPSHOT r39247-4c0619be56'
+DISTRIB_TAINTS='no-all'
+
+r39247-4c0619be56
+
+==============================================================================
+[SYS] kernel
+$ uname -a; echo; cat /proc/version; echo; cat /proc/cmdline
+------------------------------------------------------------------------------
+Linux VS010 6.18.67 #0 SMP Sat Dec 12 10:12:45 2026 aarch64 GNU/Linux
+
+Linux version 6.18.67 (cpw@ubuntupc) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-357d8dbb03) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Sat Dec 12 10:12:45 2026
+
+console=ttyMSM0,115200n8 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=2M
+
+==============================================================================
+[SYS] date_uptime
+$ date; echo; uptime; echo; cat /proc/uptime
+------------------------------------------------------------------------------
+Mon Dec 14 16:01:05 CST 2026
+
+ 16:01:05 up 20:31,  load average: 0.00, 0.00, 0.00
+
+73898.21 147051.46
+
+==============================================================================
+[SYS] meminfo
+$ free -m; echo; head -30 /proc/meminfo
+------------------------------------------------------------------------------
+              total        used        free      shared  buff/cache   available
+Mem:         183348       95100       32856       12304       55392       29824
+Swap:             0           0           0
+
+MemTotal:         183348 kB
+MemFree:           32856 kB
+MemAvailable:      29824 kB
+Buffers:               0 kB
+Cached:            48148 kB
+SwapCached:            0 kB
+Active:            67568 kB
+Inactive:          18392 kB
+Active(anon):      50120 kB
+Inactive(anon):        0 kB
+Active(file):      17448 kB
+Inactive(file):    18392 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:         37824 kB
+Mapped:            11072 kB
+Shmem:             12304 kB
+KReclaimable:       7244 kB
+Slab:              25196 kB
+SReclaimable:       7244 kB
+SUnreclaim:        17952 kB
+KernelStack:        1400 kB
+PageTables:         1404 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+
+==============================================================================
+[SYS] cpuinfo
+$ nproc; echo; grep -E 'processor|BogoMIPS|model name|Features|CPU implementer|CPU part|CPU variant|CPU revision|Hardware|Revision|Serial' /proc/cpuinfo
+------------------------------------------------------------------------------
+
+processor	: 0
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x51
+CPU variant	: 0xa
+CPU part	: 0x801
+CPU revision	: 4
+processor	: 1
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x51
+CPU variant	: 0xa
+CPU part	: 0x801
+CPU revision	: 4
+
+[stderr] ash: line 0: nproc: not found
+
+==============================================================================
+[SYS] cpufreq
+$ cat /sys/devices/system/cpu/cpufreq/policy0/related_cpus 2>/dev/null; cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies 2>/dev/null; cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_cur_freq 2>/dev/null; cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor 2>/dev/null
+------------------------------------------------------------------------------
+0 1
+1008000 
+1008000
+schedutil
+
+==============================================================================
+[SYS] thermal
+$ for z in /sys/class/thermal/thermal_zone*; do echo "== $z"; cat $z/type $z/temp 2>/dev/null; done
+------------------------------------------------------------------------------
+== /sys/class/thermal/thermal_zone0
+ubi32-thermal
+33000
+== /sys/class/thermal/thermal_zone1
+cpu-thermal
+38000
+== /sys/class/thermal/thermal_zone2
+top-glue-thermal
+34000
+== /sys/class/thermal/thermal_zone3
+gephy-thermal
+39000
+
+==============================================================================
+[SYS] board
+$ cat /tmp/sysinfo/board_name /tmp/sysinfo/model 2>/dev/null; echo; cat /etc/board.json
+------------------------------------------------------------------------------
+unicom,vs010
+Unicom VS010
+
+{
+	"model": {
+		"id": "unicom,vs010",
+		"name": "Unicom VS010"
+	},
+	"network": {
+		"lan": {
+			"ports": [
+				"lan1",
+				"lan2",
+				"eth0",
+				"lan1",
+				"lan2",
+				"lan3"
+			],
+			"protocol": "static"
+		},
+		"wan": {
+			"device": "wan",
+			"protocol": "dhcp"
+		}
+	},
+	"network_device": {
+		"lan1": {
+			"conduit": "eth1"
+		},
+		"lan2": {
+			"conduit": "eth1"
+		},
+		"wan": {
+			"conduit": "eth0"
+		},
+		"lan3": {
+			"conduit": "eth1"
+		}
+	}
+}
+
+==============================================================================
+[SYS] devicetree_root
+$ for f in model compatible system-id serial-number; do echo "== $f"; tr '\0' ' ' < /proc/device-tree/$f 2>/dev/null; echo; done
+------------------------------------------------------------------------------
+== model
+Unicom VS010 
+== compatible
+unicom,vs010 qcom,ipq5018 
+== system-id
+
+== serial-number
+
+
+[stderr] ash: line 0: can't open /proc/device-tree/system-id: no such file
+ash: line 0: can't open /proc/device-tree/serial-number: no such file
+
+==============================================================================
+[SYS] ubus
+$ ubus call system board 2>/dev/null; echo; ubus call system info 2>&1
+------------------------------------------------------------------------------
+{
+	"kernel": "6.18.67",
+	"hostname": "VS010",
+	"system": "ARMv8 Processor rev 4",
+	"model": "Unicom VS010",
+	"board_name": "unicom,vs010",
+	"rootfs_type": "squashfs",
+	"release": {
+		"distribution": "OpenWrt",
+		"version": "SNAPSHOT",
+		"firmware_url": "https://downloads.openwrt.org/",
+		"revision": "r39247-4c0619be56",
+		"target": "qualcommax/ipq50xx",
+		"manufacturer": "OpenWrt",
+		"description": "OpenWrt SNAPSHOT r39247-4c0619be56",
+		"builddate": "1797070365"
+	}
+}
+
+{
+	"localtime": 1797264066,
+	"unixtime": 1797235266,
+	"uptime": 73899,
+	"load": [
+		0,
+		0,
+		0
+	],
+	"memory": {
+		"total": 187748352,
+		"free": 33644544,
+		"shared": 12599296,
+		"buffered": 0,
+		"available": 30539776,
+		"cached": 49303552
+	},
+	"root": {
+		"total": 15824,
+		"free": 15756,
+		"used": 68,
+		"avail": 14908
+	},
+	"tmp": {
+		"total": 91672,
+		"free": 79368,
+		"used": 12304,
+		"avail": 79368
+	},
+	"swap": {
+		"total": 0,
+		"free": 0
+	}
+}
+
+==============================================================================
+[SYS] ps
+$ ps w
+------------------------------------------------------------------------------
+  PID USER       VSZ STAT COMMAND
+    1 root      1796 S    /sbin/procd
+    2 root         0 SW   [kthreadd]
+    3 root         0 SW   [pool_workqueue_]
+    4 root         0 IW<  [kworker/R-rcu_g]
+    5 root         0 IW<  [kworker/R-sync_]
+    6 root         0 IW<  [kworker/R-kvfre]
+    7 root         0 IW<  [kworker/R-slub_]
+    8 root         0 IW<  [kworker/R-netns]
+   13 root         0 IW<  [kworker/R-mm_pe]
+   14 root         0 SW   [ksoftirqd/0]
+   15 root         0 IW   [rcu_sched]
+   16 root         0 SW   [rcu_exp_par_gp_]
+   17 root         0 SW   [rcu_exp_gp_kthr]
+   18 root         0 SW   [migration/0]
+   19 root         0 SW   [cpuhp/0]
+   20 root         0 SW   [cpuhp/1]
+   21 root         0 SW   [migration/1]
+   22 root         0 SW   [ksoftirqd/1]
+   25 root         0 IW<  [kworker/R-inet_]
+   26 root         0 IW   [rcu_tasks_trace]
+   27 root         0 IW<  [kworker/u9:0]
+   28 root         0 IW   [kworker/1:1-pm]
+   30 root         0 SW   [oom_reaper]
+   32 root         0 IW<  [kworker/R-write]
+   33 root         0 SW   [kcompactd0]
+   34 root         0 IW<  [kworker/R-kbloc]
+   35 root         0 SW   [watchdogd]
+   37 root         0 IW<  [kworker/1:1H-kb]
+   44 root         0 SW   [kswapd0]
+   46 root         0 IW<  [kworker/R-kthro]
+  274 root         0 IW<  [kworker/R-mld]
+  275 root         0 IW<  [kworker/R-ipv6_]
+  276 root         0 IW<  [kworker/0:1H-kb]
+  277 root         0 IW<  [kworker/R-dsa_o]
+  439 root         0 SW   [irq/18-smp2p-wc]
+  440 root         0 IW   [kworker/0:2-eve]
+  539 root         0 IW<  [kworker/R-stmma]
+  560 root         0 IW<  [kworker/R-stmma]
+  581 root         0 IW   [kworker/0:3-eve]
+  590 root         0 SW   [irq/25-4a9000.t]
+  593 root         0 SW   [sugov:0]
+  614 root         0 SW   [ubi_bgt0d]
+  626 root         0 SW   [irq/32-keys]
+  627 root         0 SW   [irq/34-keys]
+  652 root         0 IW<  [kworker/0:2H]
+  799 root         0 SW   [ubifs_bgt0_2]
+  903 ubus      1196 S    /sbin/ubusd
+  904 root       932 S    /sbin/askfirst /usr/libexec/login.sh
+  939 root      1028 S    /sbin/urngd
+ 1055 root         0 IW<  [kworker/R-cfg80]
+ 1214 logd      1796 S    /sbin/logd -S 128
+ 1268 root      2948 S    /sbin/rpcd -s /var/run/ubus/ubus.sock -t 30
+ 1321 root      1316 S    /sbin/ustpd
+ 1385 root         0 IW<  [kworker/1:2H-kb]
+ 1603 root      1164 S    /usr/sbin/dropbear -F -P /var/run/dropbear.main.pid -p 22 -K 300 -T 3
+ 1816 root      1524 S    {hostapd} /sbin/ujail -t 5 -n hostapd -U network -G network -C /etc/capabilities/wpad.json -c -A 9 -- /us
+ 1817 root      1524 S    {wpa_supplicant} /sbin/ujail -t 5 -n wpa_supplicant -U network -G network -C /etc/capabilities/wpad.json 
+ 1849 network   4304 S    /usr/sbin/hostapd -s -g /var/run/hostapd/global
+ 1851 network   4112 S    /usr/sbin/wpa_supplicant -n -s -g /var/run/wpa_supplicant/global
+ 1953 root      3528 S    /sbin/netifd -l 2
+ 2294 root      1524 S    {odhcpd} /sbin/ujail -t 5 -n odhcpd -U odhcpd -G odhcpd -C /etc/capabilities/odhcpd.json -c -A 13 -- /usr
+ 2305 odhcpd    1452 S    /usr/sbin/odhcpd -c /var/etc/odhcpd
+ 2870 root      1344 S    /usr/sbin/uhttpd -f -h /www -r VS010 -x /cgi-bin -u /ubus -t 60 -T 30 -k 20 -A 1 -n 3 -N 100 -R -p 0.0.0.
+ 3325 root      1340 S    udhcpc -p /var/run/udhcpc-wan.pid -s /lib/netifd/dhcp.script -f -t 0 -i wan -x hostname:VS010 -x 0x3d:ffb
+ 3360 root      1176 S    odhcp6c -s /lib/netifd/dhcpv6.script -P0:bc6680c1 -c0004fc6e68ac15a956fb8f35b2748bd8bced -t120 wan
+ 3431 root      1524 S    {ntpd} /sbin/ujail -t 5 -n ntpd -U ntp -G ntp -C /etc/capabilities/ntpd.json -c -u -A 15 -r /bin/ubus -r 
+ 3457 ntp       1344 S    /usr/sbin/ntpd -n -N -S /usr/sbin/ntpd-hotplug -p 0.openwrt.pool.ntp.org -p 1.openwrt.pool.ntp.org -p 2.o
+ 3509 root       956 S    /usr/sbin/ubihealthd -f -d /dev/ubi0
+ 4113 nobody    2904 S    /usr/sbin/https-dns-proxy -r https://cloudflare-dns.com/dns-query -p 5053 -b 1.1.1.1,1.0.0.1,2606:4700:47
+ 4114 nobody    2900 S    /usr/sbin/https-dns-proxy -r https://dns.google/dns-query -p 5054 -b 8.8.8.8,8.8.4.4,2001:4860:4860::8888
+ 5479 root         0 IW   [kworker/1:2-eve]
+ 5880 root      1524 S    {dnsmasq} /sbin/ujail -t 5 -n dnsmasq -C /etc/capabilities/dnsmasq.json -u -l -A 25 -r /bin/ubus -r /etc/
+ 5896 dnsmasq   3928 S    /usr/sbin/dnsmasq -C /var/etc/dnsmasq.conf.cfg01411c -k -x /var/run/dnsmasq/dnsmasq.cfg01411c.pid
+ 5904 root     38120 S    /usr/sbin/smartdns -f -c /var/etc/smartdns/smartdns.conf
+11292 root         0 IW   [kworker/u8:2-ev]
+11422 root         0 IW   [kworker/u8:1-ev]
+11714 root         0 IW   [kworker/u8:0-ev]
+11743 root         0 IW   [kworker/u8:3-ev]
+11747 root      1188 S    /usr/sbin/dropbear -F -P /var/run/dropbear.main.pid -p 22 -K 300 -T 3 -2 9
+11775 root      1348 R    ps w
+
+==============================================================================
+[STORAGE] partitions
+$ cat /proc/partitions; echo; cat /proc/mtd
+------------------------------------------------------------------------------
+major minor  #blocks  name
+
+  31        0        512 mtdblock0
+  31        1        512 mtdblock1
+  31        2        256 mtdblock2
+  31        3        256 mtdblock3
+  31        4       1024 mtdblock4
+  31        5       1024 mtdblock5
+  31        6        256 mtdblock6
+  31        7        256 mtdblock7
+  31        8        256 mtdblock8
+  31        9        256 mtdblock9
+  31       10        512 mtdblock10
+  31       11       1280 mtdblock11
+  31       12       1280 mtdblock12
+  31       13       1024 mtdblock13
+  31       14        512 mtdblock14
+  31       15      41216 mtdblock15
+  31       16      41216 mtdblock16
+  31       17      36608 mtdblock17
+ 254        0      13392 ubiblock0_1
+
+dev:    size   erasesize  name
+mtd0: 00080000 00020000 "0:sbl1"
+mtd1: 00080000 00020000 "0:mibib"
+mtd2: 00040000 00020000 "0:bootconfig"
+mtd3: 00040000 00020000 "0:bootconfig1"
+mtd4: 00100000 00020000 "0:qsee"
+mtd5: 00100000 00020000 "0:qsee_1"
+mtd6: 00040000 00020000 "0:devcfg"
+mtd7: 00040000 00020000 "0:devcfg_1"
+mtd8: 00040000 00020000 "0:cdt"
+mtd9: 00040000 00020000 "0:cdt_1"
+mtd10: 00080000 00020000 "0:appsblenv"
+mtd11: 00140000 00020000 "0:appsbl"
+mtd12: 00140000 00020000 "0:appsbl_1"
+mtd13: 00100000 00020000 "0:art"
+mtd14: 00080000 00020000 "0:training"
+mtd15: 02840000 00020000 "rootfs"
+mtd16: 02840000 00020000 "rootfs_1"
+mtd17: 023c0000 00020000 "plugins"
+
+==============================================================================
+[STORAGE] mtd_sysfs
+$ for d in /sys/class/mtd/mtd*; do echo "== $d"; cat $d/name $d/size $d/erasesize $d/type 2>/dev/null; done
+------------------------------------------------------------------------------
+== /sys/class/mtd/mtd0
+0:sbl1
+524288
+131072
+nand
+== /sys/class/mtd/mtd0ro
+== /sys/class/mtd/mtd1
+0:mibib
+524288
+131072
+nand
+== /sys/class/mtd/mtd10
+0:appsblenv
+524288
+131072
+nand
+== /sys/class/mtd/mtd10ro
+== /sys/class/mtd/mtd11
+0:appsbl
+1310720
+131072
+nand
+== /sys/class/mtd/mtd11ro
+== /sys/class/mtd/mtd12
+0:appsbl_1
+1310720
+131072
+nand
+== /sys/class/mtd/mtd12ro
+== /sys/class/mtd/mtd13
+0:art
+1048576
+131072
+nand
+== /sys/class/mtd/mtd13ro
+== /sys/class/mtd/mtd14
+0:training
+524288
+131072
+nand
+== /sys/class/mtd/mtd14ro
+== /sys/class/mtd/mtd15
+rootfs
+42205184
+131072
+nand
+== /sys/class/mtd/mtd15ro
+== /sys/class/mtd/mtd16
+rootfs_1
+42205184
+131072
+nand
+== /sys/class/mtd/mtd16ro
+== /sys/class/mtd/mtd17
+plugins
+37486592
+131072
+nand
+== /sys/class/mtd/mtd17ro
+== /sys/class/mtd/mtd1ro
+== /sys/class/mtd/mtd2
+0:bootconfig
+262144
+131072
+nand
+== /sys/class/mtd/mtd2ro
+== /sys/class/mtd/mtd3
+0:bootconfig1
+262144
+131072
+nand
+== /sys/class/mtd/mtd3ro
+== /sys/class/mtd/mtd4
+0:qsee
+1048576
+131072
+nand
+== /sys/class/mtd/mtd4ro
+== /sys/class/mtd/mtd5
+0:qsee_1
+1048576
+131072
+nand
+== /sys/class/mtd/mtd5ro
+== /sys/class/mtd/mtd6
+0:devcfg
+262144
+131072
+nand
+== /sys/class/mtd/mtd6ro
+== /sys/class/mtd/mtd7
+0:devcfg_1
+262144
+131072
+nand
+== /sys/class/mtd/mtd7ro
+== /sys/class/mtd/mtd8
+0:cdt
+262144
+131072
+nand
+== /sys/class/mtd/mtd8ro
+== /sys/class/mtd/mtd9
+0:cdt_1
+262144
+131072
+nand
+== /sys/class/mtd/mtd9ro
+
+==============================================================================
+[STORAGE] df_mount
+$ df -h; echo; mount
+------------------------------------------------------------------------------
+Filesystem                Size      Used Available Use% Mounted on
+/dev/root                13.3M     13.3M         0 100% /rom
+tmpfs                    89.5M     12.0M     77.5M  13% /tmp
+tmpfs                     4.0K         0      4.0K   0% /tmp/.ujail
+/dev/ubi0_2              15.5M     68.0K     14.6M   0% /overlay
+overlayfs:/overlay       15.5M     68.0K     14.6M   0% /
+tmpfs                   512.0K         0    512.0K   0% /dev
+
+/dev/root on /rom type squashfs (ro,relatime,errors=continue)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate)
+tmpfs on /tmp type tmpfs (rw,nosuid,nodev,noatime)
+tmpfs on /tmp/.ujail type tmpfs (ro,nosuid,nodev,noexec,relatime,size=4k,mode=000)
+/dev/ubi0_2 on /overlay type ubifs (rw,noatime,assert=read-only,ubi=0,vol=2)
+overlayfs:/overlay on / type overlay (rw,noatime,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,xino=off)
+tmpfs on /dev type tmpfs (rw,nosuid,noexec,noatime,size=512k,mode=755)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,noatime,mode=600,ptmxmode=000)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,noatime)
+bpffs on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,noatime,mode=700)
+
+==============================================================================
+[STORAGE] nand_dmesg
+$ dmesg | grep -iE 'spi-nand|nand|mtd|ubi' | head -60
+------------------------------------------------------------------------------
+[    0.000000] Kernel command line: console=ttyMSM0,115200n8 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=2M
+[    0.096799] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    1.103795] spi-nand spi0.0: dosilicon SPI NAND was found.
+[    1.103848] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.386617] spi-nand spi0.0: dosilicon SPI NAND was found.
+[    1.386671] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.391746] 18 qcomsmem partitions found on MTD device spi0.0
+[    1.399487] Creating 18 MTD partitions on "spi0.0":
+[    1.565695] mtd: setting mtd15 (rootfs) as root device
+[    1.567119] mtdsplit: no squashfs found in "rootfs"
+[    2.223602] ubi0: attaching mtd15
+[    2.578158] ubi0: scanning is finished
+[    2.635360] ubi0: attached mtd15 (name "rootfs", size 40 MiB)
+[    2.635430] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    2.640117] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    2.646950] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    2.653745] ubi0: good PEBs: 322, bad PEBs: 0, corrupted PEBs: 0
+[    2.660543] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[    2.666785] ubi0: max/mean erase counter: 2/0, WL threshold: 4096, image sequence number: 1797070365
+[    2.673799] ubi0: available PEBs: 0, total reserved PEBs: 322, PEBs reserved for bad PEB handling: 20
+[    2.683138] ubi0: background thread "ubi_bgt0d" started, PID 614
+[    2.693962] block ubiblock0_1: created from ubi0:1(rootfs)
+[   10.646858] UBIFS (ubi0:2): Mounting in unauthenticated mode
+[   10.647129] UBIFS (ubi0:2): background thread "ubifs_bgt0_2" started, PID 799
+[   10.717811] UBIFS (ubi0:2): recovery needed
+[   10.899251] UBIFS (ubi0:2): recovery completed
+[   10.899424] UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "rootfs_data"
+[   10.902621] UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   10.910562] UBIFS (ubi0:2): FS size: 18411520 bytes (17 MiB, 145 LEBs), max 155 LEBs, journal size 1015809 bytes (0 MiB, 7 LEBs)
+[   10.920441] UBIFS (ubi0:2): reserved for root: 869621 bytes (849 KiB)
+[   10.932065] UBIFS (ubi0:2): media format: w5/r0 (latest is w5/r0), UUID 05854BC7-11A6-4DC4-A71E-E7865681529E, small LPT model
+[   10.948973] mount_root: switching to ubifs overlay
+
+==============================================================================
+[NET] ip_link_addr
+$ ip -br link; echo; ip -br addr; echo; ip route; echo; ip -6 route show | head -20
+------------------------------------------------------------------------------
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             d8:3d:cc:a2:dc:7b <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth1             UP             d8:3d:cc:a2:dc:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+wan@eth1         UP             d8:3d:cc:a2:dc:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lan1@eth1        DOWN           d8:3d:cc:a2:dc:7a <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+lan2@eth1        LOWERLAYERDOWN d8:3d:cc:a2:dc:7a <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-lan           UP             d8:3d:cc:a2:dc:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             
+eth1             UP             fe80::da3d:ccff:fea2:dc7a/64 
+wan@eth1         UP             192.168.1.42/24 2409:8a00:78f0:24b0:da3d:ccff:fea2:dc7a/128 fe80::da3d:ccff:fea2:dc7a/64 
+lan1@eth1        DOWN           
+lan2@eth1        LOWERLAYERDOWN 
+br-lan           UP             192.168.2.1/24 2409:8a00:78f0:24b2::1/64 fdd4:addf:499f::1/60 fe80::da3d:ccff:fea2:dc7a/64 
+
+default via 192.168.1.1 dev wan proto static src 192.168.1.42 
+192.168.1.0/24 dev wan proto kernel scope link src 192.168.1.42 
+192.168.2.0/24 dev br-lan proto kernel scope link src 192.168.2.1 
+
+default from 2409:8a00:78f0:24b0:da3d:ccff:fea2:dc7a via fe80::1 dev wan proto static metric 512 pref medium
+default from 2409:8a00:78f0:24b2::/64 via fe80::1 dev wan proto static metric 512 pref medium
+2409:8a00:78f0:24b0::/64 dev wan proto static metric 256 pref medium
+2409:8a00:78f0:24b2::/64 dev br-lan proto static metric 1024 pref medium
+unreachable 2409:8a00:78f0:24b2::/64 dev lo proto static metric 2147483647 pref medium
+fdd4:addf:499f::/64 dev br-lan proto static metric 1024 pref medium
+unreachable fdd4:addf:499f::/48 dev lo proto static metric 2147483647 pref medium
+fe80::/64 dev eth1 proto kernel metric 256 pref medium
+fe80::/64 dev wan proto kernel metric 256 pref medium
+fe80::/64 dev br-lan proto kernel metric 256 pref medium
+
+==============================================================================
+[NET] macs
+$ for i in /sys/class/net/*; do printf '%s %s\n' "$(basename $i)" "$(cat $i/address 2>/dev/null)"; done
+------------------------------------------------------------------------------
+br-lan d8:3d:cc:a2:dc:7a
+eth0 d8:3d:cc:a2:dc:7b
+eth1 d8:3d:cc:a2:dc:7a
+lan1 d8:3d:cc:a2:dc:7a
+lan2 d8:3d:cc:a2:dc:7a
+lo 00:00:00:00:00:00
+wan d8:3d:cc:a2:dc:7a
+
+==============================================================================
+[NET] ip_detail
+$ ip -d link show | head -100
+------------------------------------------------------------------------------
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00 promiscuity 0 allmulti 0 minmtu 0 maxmtu 0 netns-immutable addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq master br-lan state UP mode DEFAULT group default qlen 1000
+    link/ether d8:3d:cc:a2:dc:7b brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 46 maxmtu 9000 
+    bridge_slave state forwarding priority 32 cost 5 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8003 port_no 0x3 designated_port 32771 designated_cost 0 designated_bridge f000.D8:3D:CC:A2:DC:7A designated_root f000.D8:3D:CC:A2:DC:7A hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off neigh_vlan_suppress off neigh_forward_grat off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 parentbus platform parentdev 39c00000.ethernet 
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1502 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether d8:3d:cc:a2:dc:7a brd ff:ff:ff:ff:ff:ff promiscuity 3 allmulti 2 minmtu 46 maxmtu 9000 addrgenmode eui64 numtxqueues 8 numrxqueues 8 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 parentbus platform parentdev 39d00000.ethernet 
+4: wan@eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether d8:3d:cc:a2:dc:7a brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 9000 
+    dsa conduit eth1 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 portname p2 switchid 00000000 parentbus mdio_bus parentdev 90000.mdio-1:11 
+5: lan1@eth1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue master br-lan state DOWN mode DEFAULT group default qlen 1000
+    link/ether d8:3d:cc:a2:dc:7a brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 9000 
+    dsa conduit eth1 
+    bridge_slave state disabled priority 32 cost 5 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge f000.D8:3D:CC:A2:DC:7A designated_root f000.D8:3D:CC:A2:DC:7A hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off neigh_vlan_suppress off neigh_forward_grat off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 portname p3 switchid 00000000 parentbus mdio_bus parentdev 90000.mdio-1:11 
+6: lan2@eth1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue master br-lan state LOWERLAYERDOWN mode DEFAULT group default qlen 1000
+    link/ether d8:3d:cc:a2:dc:7a brd ff:ff:ff:ff:ff:ff promiscuity 1 allmulti 1 minmtu 68 maxmtu 9000 
+    dsa conduit eth1 
+    bridge_slave state disabled priority 32 cost 100 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8002 port_no 0x2 designated_port 32770 designated_cost 0 designated_bridge f000.D8:3D:CC:A2:DC:7A designated_root f000.D8:3D:CC:A2:DC:7A hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off neigh_vlan_suppress off neigh_forward_grat off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off mab off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 portname p4 switchid 00000000 parentbus mdio_bus parentdev 90000.mdio-1:11 
+7: br-lan: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether d8:3d:cc:a2:dc:7a brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 netns-immutable 
+    bridge forward_delay 800 hello_time 100 max_age 1000 ageing_time 30000 stp_state 2 priority 61440 vlan_filtering 0 vlan_protocol 802.1Q bridge_id f000.D8:3D:CC:A2:DC:7A designated_root f000.D8:3D:CC:A2:DC:7A root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer  131.60 fdb_n_learned 1 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 0 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 512 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+
+==============================================================================
+[NET] bridge
+$ bridge link 2>&1; echo; bridge vlan 2>&1; echo; ls /sys/class/net/br-lan/brif 2>&1
+------------------------------------------------------------------------------
+ash: line 0: bridge: not found
+
+ash: line 0: bridge: not found
+
+eth0
+lan1
+lan2
+
+==============================================================================
+[NET] eth_dmesg
+$ dmesg | grep -iE 'gmac|qca8337|mdio|phy|stmmac|eth[0-9]' | head -60
+------------------------------------------------------------------------------
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[    1.250551] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[    1.250608] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[    1.257176] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[    1.263024] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[    1.738416] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[    1.738475] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[    1.746089] ipq5018-gmac-dwmac 39c00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[    1.750898] ipq5018-gmac-dwmac 39c00000.ethernet: 	DWMAC1000
+[    1.758361] ipq5018-gmac-dwmac 39c00000.ethernet: DMA HW capability register supported
+[    1.764082] ipq5018-gmac-dwmac 39c00000.ethernet: RX Checksum Offload Engine supported
+[    1.771849] ipq5018-gmac-dwmac 39c00000.ethernet: COE Type 2
+[    1.779841] ipq5018-gmac-dwmac 39c00000.ethernet: TX Checksum insertion supported
+[    1.785570] ipq5018-gmac-dwmac 39c00000.ethernet: Wake-Up On Lan supported
+[    1.792907] ipq5018-gmac-dwmac 39c00000.ethernet: Enhanced/Alternate descriptors
+[    1.799708] ipq5018-gmac-dwmac 39c00000.ethernet: Enabled extended descriptors
+[    1.807265] ipq5018-gmac-dwmac 39c00000.ethernet: Ring mode enabled
+[    1.814286] ipq5018-gmac-dwmac 39c00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.823657] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[    1.829172] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[    1.837815] ipq5018-gmac-dwmac 39d00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[    1.842479] ipq5018-gmac-dwmac 39d00000.ethernet: 	DWMAC1000
+[    1.849891] ipq5018-gmac-dwmac 39d00000.ethernet: DMA HW capability register supported
+[    1.855690] ipq5018-gmac-dwmac 39d00000.ethernet: RX Checksum Offload Engine supported
+[    1.863387] ipq5018-gmac-dwmac 39d00000.ethernet: COE Type 2
+[    1.871304] ipq5018-gmac-dwmac 39d00000.ethernet: TX Checksum insertion supported
+[    1.877111] ipq5018-gmac-dwmac 39d00000.ethernet: Wake-Up On Lan supported
+[    1.884535] ipq5018-gmac-dwmac 39d00000.ethernet: Enhanced/Alternate descriptors
+[    1.891250] ipq5018-gmac-dwmac 39d00000.ethernet: Enabled extended descriptors
+[    1.898818] ipq5018-gmac-dwmac 39d00000.ethernet: Ring mode enabled
+[    1.905843] ipq5018-gmac-dwmac 39d00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.970661] qca8k 90000.mdio-1:11: configuring for fixed/sgmii link mode
+[    1.978447] qca8k 90000.mdio-1:11: Link is Up - 1Gbps/Full - flow control off
+[    2.055177] qca8k 90000.mdio-1:11 wan (uninitialized): PHY [90000.mdio-1:01] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.125187] qca8k 90000.mdio-1:11 lan1 (uninitialized): PHY [90000.mdio-1:02] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.205178] qca8k 90000.mdio-1:11 lan2 (uninitialized): PHY [90000.mdio-1:03] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.211758] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[    6.002444] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[    6.013549] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[    6.016597] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[    6.020675] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[    6.029490] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/sgmii link mode
+[    6.370565] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 1Gbps/Full - flow control off
+[    6.371616] qca8k 90000.mdio-1:11 lan1: configuring for phy/gmii link mode
+[   10.557071] qca8k 90000.mdio-1:11 lan1: Link is Up - 1Gbps/Full - flow control rx/tx
+[   11.136349] qca8k 90000.mdio-1:11 lan1: Link is Down
+[   22.652174] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[   22.666976] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[   22.668227] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[   22.674376] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[   22.682208] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[   22.691015] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/sgmii link mode
+[   22.702633] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 1Gbps/Full - flow control off
+[   22.706546] qca8k 90000.mdio-1:11 lan1: configuring for phy/gmii link mode
+[   22.784427] qca8k 90000.mdio-1:11 lan1: entered allmulticast mode
+[   22.789420] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[   22.817292] qca8k 90000.mdio-1:11 lan1: entered promiscuous mode
+[   22.907870] qca8k 90000.mdio-1:11 lan2: configuring for phy/gmii link mode
+[   22.918910] qca8k 90000.mdio-1:11 lan2: entered allmulticast mode
+[   22.965741] qca8k 90000.mdio-1:11 lan2: entered promiscuous mode
+
+==============================================================================
+[WIFI] wifi_sysfs
+$ ls -l /sys/class/ieee80211 2>&1; echo; ls /sys/class/remoteproc 2>&1; echo; ls /sys/bus/platform/drivers | grep -iE 'ath|wcss|qcom|remoteproc|wifi'
+------------------------------------------------------------------------------
+
+
+ath11k
+dwc3-qcom
+dwc3-qcom-legacy
+qcom,apss-ipq6018-clk
+qcom,gcc-ipq5018
+qcom,qfprom
+qcom-ipq-apss-pll
+qcom-m31usb-phy
+qcom-nandc
+qcom-pcie
+qcom-q6-mpd
+qcom-qmp-combo-phy
+qcom-qmp-msm8996-pcie-phy
+qcom-qmp-pcie-phy
+qcom-qmp-ufs-phy
+qcom-qmp-usb-phy
+qcom-qmp-usbc-phy
+qcom-qusb2-phy
+qcom-smd
+qcom-smem
+qcom-socinfo
+qcom-tsens
+qcom-uniphy-pcie-usb3-28lp
+qcom-wcss-secure-pil
+qcom_apcs_ipc
+qcom_glink_rpm
+qcom_hwspinlock
+qcom_rng
+qcom_scm
+qcom_smp2p
+qcom_snand
+qcom_wdt
+
+==============================================================================
+[WIFI] lsmod
+$ lsmod; echo; ls /etc/modules.d/; echo; cat /etc/modules.d/* 2>/dev/null
+------------------------------------------------------------------------------
+act_gact               12288  0 
+act_mirred             16384  0 
+act_skbedit            16384  0 
+aes_ce_blk             28672  1 aes_ce_ccm
+aes_ce_ccm             12288  0 
+aes_ce_cipher          12288  2 aes_ce_ccm,aes_ce_blk
+ath11k                495616  1 ath11k_ahb
+ath11k_ahb             24576  0 
+cfg80211              413696  2 ath11k,mac80211
+cls_basic              12288  0 
+cls_flow               20480  0 
+cls_fw                 16384  0 
+cls_matchall           16384  0 
+cls_route              16384  0 
+cls_u32                20480  0 
+cmac                   12288  0 
+compat                 12288  3 ath11k_ahb,mac80211,cfg80211
+crc_ccitt              12288  1 ppp_async
+crc32c_cryptoapi       12288  0 
+drbg                   24576  0 
+dwc3                   53248  1 dwc3_qcom
+dwc3_qcom              16384  0 
+dwc3_qcom_legacy       16384  0 
+em_u32                 12288  0 
+ext4                  454656  0 
+geniv                  12288  1 seqiv
+ghash_ce               16384  0 
+gpio_button_hotplug    16384  0 
+hmac                   16384  0 
+ifb                    12288  0 
+ip6_udp_tunnel         12288  1 wireguard
+jbd2                   73728  1 ext4
+jitterentropy_rng      16384  0 
+leds_gpio              12288  0 
+libchacha              16384  1 libchacha20poly1305
+libchacha20poly1305    12288  1 wireguard
+libcurve25519          32768  1 wireguard
+libpoly1305            16384  1 libchacha20poly1305
+libsha512              24576  1 sha512
+mac80211              794624  1 ath11k
+mbcache                12288  1 ext4
+michael_mic            12288  0 
+nf_conntrack           98304  8 nft_flow_offload,nf_flow_table,nft_redir,nft_nat,nft_masq,nft_ct,nf_nat,nf_conntrack_netlink
+nf_conntrack_netlink   36864  0 
+nf_defrag_ipv4         12288  1 nf_conntrack
+nf_defrag_ipv6         16384  1 nf_conntrack
+nf_flow_table          36864  2 nft_flow_offload,nf_flow_table_inet
+nf_flow_table_inet     12288  0 
+nf_log_syslog          16384  0 
+nf_nat                 36864  4 nft_redir,nft_nat,nft_masq,nft_chain_nat
+nf_reject_ipv4         12288  2 nft_reject_ipv4,nft_reject_inet
+nf_reject_ipv6         12288  2 nft_reject_ipv6,nft_reject_inet
+nf_tables             225280258 nft_flow_offload,nft_fib_inet,nf_flow_table_inet,nf_flow_table,nft_reject_ipv6,nft_reject_ipv4,nft_reject_inet,nft_reject,nft_redir,nft_quota,nft_numgen,nft_nat,nft_masq,nft_log,nft_limit,nft_hash,nft_fib_ipv6,nft_fib_ipv4,nft_fib,nft_ct,nft_chain_nat
+nfnetlink              16384  2 nf_tables,nf_conntrack_netlink
+nft_chain_nat          12288  2 
+nft_ct                 16384  8 
+nft_fib                12288  3 nft_fib_inet,nft_fib_ipv6,nft_fib_ipv4
+nft_fib_inet           12288  0 
+nft_fib_ipv4           12288  1 nft_fib_inet
+nft_fib_ipv6           12288  1 nft_fib_inet
+nft_flow_offload       12288  0 
+nft_hash               12288  0 
+nft_limit              12288  5 
+nft_log                12288  0 
+nft_masq               12288  1 
+nft_nat                12288  0 
+nft_numgen             12288  0 
+nft_quota              12288  0 
+nft_redir              12288  2 
+nft_reject             12288  3 nft_reject_ipv6,nft_reject_ipv4,nft_reject_inet
+nft_reject_inet        12288  2 
+nft_reject_ipv4        12288  0 
+nft_reject_ipv6        12288  0 
+ppp_async              16384  0 
+ppp_generic            40960  3 pppoe,ppp_async,pppox
+pppoe                  24576  0 
+pppox                  12288  1 pppoe
+qmi_helpers            20480  1 ath11k
+qrtr                   28672  1 qrtr_smd
+qrtr_smd               12288  0 
+sch_cake               36864  0 
+sch_hfsc               20480  0 
+sch_htb                28672  0 
+sch_ingress            12288  0 
+sch_tbf                16384  0 
+seqiv                  12288  0 
+sha3_generic           12288  0 
+sha512                 16384  0 
+slhc                   12288  1 ppp_generic
+udp_tunnel             20480  1 wireguard
+wireguard              65536  0 
+xhci_hcd              143360  2 xhci_plat_hcd,xhci_pci
+xhci_pci               16384  0 
+xhci_plat_hcd          12288  0 
+
+02-crypto-hash
+04-crypto-crc32c
+09-crypto-aead
+09-crypto-ccm
+09-crypto-cmac
+09-crypto-ctr
+09-crypto-gcm
+09-crypto-geniv
+09-crypto-gf128
+09-crypto-ghash
+09-crypto-hmac
+09-crypto-manager
+09-crypto-michael-mic
+09-crypto-null
+09-crypto-rng
+09-crypto-seqiv
+09-crypto-sha3
+09-crypto-sha512
+20-lib-crc16
+20-usb-common
+20-usb-core
+30-fs-ext4
+30-gpio-button-hotplug
+32-udptunnel4
+32-udptunnel6
+34-ifb
+51-i2c-core
+53-usb-dwc3-qcom
+54-usb-dwc3
+54-usb-xhci-hcd
+54-usb3
+60-leds-gpio
+70-sched-core
+ath11k-ahb
+lib-crc-ccitt
+nf-conntrack
+nf-conntrack-netlink
+nf-flow
+nf-log
+nf-nat
+nf-reject
+nf-reject6
+nfnetlink
+nft-core
+nft-fib
+nft-nat
+nft-offload
+ppp
+pppoe
+qcom-qmi-helpers
+qrtr
+qrtr-smd
+sched-cake
+wireguard
+
+crypto_hash
+crc32c-cryptoapi
+aead
+aes-ce-ccm
+ccm
+cmac
+aes-ce-blk
+aes-ce-cipher
+ctr
+gcm
+geniv
+gf128mul
+ghash-ce
+ghash-generic
+hmac
+cryptomgr
+michael_mic
+crypto_null
+drbg
+jitterentropy_rng
+rng
+seqiv
+sha3_generic
+sha512
+crc16
+usb-common
+usbcore
+ext4
+jbd2
+mbcache
+gpio-button-hotplug
+udp_tunnel
+ip6_udp_tunnel
+ifb numifbs=0
+i2c-core
+i2c-dev
+dwc3-qcom
+dwc3-qcom-legacy
+dwc3
+xhci-hcd
+xhci-pci
+xhci-plat-hcd
+leds-gpio
+act_gact
+act_mirred
+act_skbedit
+cls_basic
+cls_flow
+cls_fw
+cls_matchall
+cls_route
+cls_u32
+em_u32
+sch_hfsc
+sch_htb
+sch_ingress
+sch_tbf
+ath11k_ahb
+crc-ccitt
+nf_conntrack
+nf_defrag_ipv4
+nf_defrag_ipv6
+nf_conntrack_netlink
+nf_flow_table
+nf_log_syslog
+nf_nat
+nf_reject_ipv4
+nf_reject_ipv6
+nfnetlink
+nf_tables
+nft_ct
+nft_hash
+nft_limit
+nft_log
+nft_numgen
+nft_quota
+nft_redir
+nft_reject
+nft_reject_inet
+nft_reject_ipv4
+nft_reject_ipv6
+nft_fib
+nft_fib_inet
+nft_fib_ipv4
+nft_fib_ipv6
+nft_chain_nat
+nft_masq
+nft_nat
+nf_flow_table_inet
+nft_flow_offload
+ppp_async
+pppoe
+qmi_helpers
+qrtr
+qrtr-smd
+sch_cake
+wireguard
+
+==============================================================================
+[WIFI] firmware_list
+$ ls /lib/firmware | head -60; echo; ls -l /lib/firmware/ath11k 2>&1
+------------------------------------------------------------------------------
+ath11k
+regulatory.db
+
+drwxr-xr-x    3 root     root            28 Dec 12 18:12 IPQ5018
+drwxr-xr-x    3 root     root            28 Dec 12 18:12 QCN6122
+
+==============================================================================
+[WIFI] firmware_find
+$ find /lib/firmware -iname '*qcn*' -o -iname '*ipq5018*' -o -iname '*bdwlan*' -o -iname '*ath11k*' 2>/dev/null | head -60
+------------------------------------------------------------------------------
+/lib/firmware/ath11k
+/lib/firmware/ath11k/IPQ5018
+/lib/firmware/ath11k/QCN6122
+
+==============================================================================
+[WIFI] wifi_dmesg
+$ dmesg | grep -iE 'ath11k|wcss|q6|remoteproc|bdf|calib|eeprom|firmware|wlan|pd[0-9]' | head -80
+------------------------------------------------------------------------------
+[    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[    0.000163] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+
+==============================================================================
+[WIFI] dt_wifi_nodes
+$ for n in $(find /proc/device-tree -maxdepth 4 -type d \( -name 'wifi*' -o -name '*wcss*' -o -name '*q6*' -o -name '*wifi*' \) 2>/dev/null); do echo "== $n"; for p in $n/*; do printf '  %s = ' "$(basename $p)"; tr '\0' ' ' < $p 2>/dev/null | head -c 120; echo; done; done
+------------------------------------------------------------------------------
+
+==============================================================================
+[WIFI] uci_wireless
+$ uci show wireless 2>&1; echo; cat /etc/config/wireless 2>&1
+------------------------------------------------------------------------------
+
+
+==============================================================================
+[WIFI] uci_network
+$ uci show network
+------------------------------------------------------------------------------
+network.loopback=interface
+network.loopback.device='lo'
+network.loopback.proto='static'
+network.loopback.ipaddr='127.0.0.1/8'
+network.globals=globals
+network.globals.dhcp_default_duid='0004fc6e68ac15a956fb8f35b2748bd8bced'
+network.globals.ula_prefix='fdd4:addf:499f::/48'
+network.@device[0]=device
+network.@device[0].name='br-lan'
+network.@device[0].type='bridge'
+network.@device[0].stp='1'
+network.@device[0].priority='61440'
+network.@device[0].ports='lan1' 'lan2' 'eth0'
+network.lan=interface
+network.lan.device='br-lan'
+network.lan.proto='static'
+network.lan.ipaddr='192.168.2.1'
+network.lan.ip6assign='60'
+network.lan.netmask='255.255.255.0'
+network.wan=interface
+network.wan.device='wan'
+network.wan.proto='dhcp'
+network.wan6=interface
+network.wan6.device='wan'
+network.wan6.proto='dhcpv6'
+
+==============================================================================
+[CONFIG] uci_system
+$ uci show system
+------------------------------------------------------------------------------
+system.@system[0]=system
+system.@system[0].hostname='VS010'
+system.@system[0].timezone='CST-8'
+system.@system[0].zonename='Asia/Shanghai'
+system.@system[0].ttylogin='0'
+system.@system[0].log_size='128'
+system.@system[0].urandom_seed='0'
+system.ntp=timeserver
+system.ntp.enabled='1'
+system.ntp.enable_server='0'
+system.ntp.server='0.openwrt.pool.ntp.org' '1.openwrt.pool.ntp.org' '2.openwrt.pool.ntp.org' '3.openwrt.pool.ntp.org'
+
+==============================================================================
+[CONFIG] uci_dhcp
+$ uci show dhcp | head -50
+------------------------------------------------------------------------------
+dhcp.@dnsmasq[0]=dnsmasq
+dhcp.@dnsmasq[0].domainneeded='0'
+dhcp.@dnsmasq[0].boguspriv='1'
+dhcp.@dnsmasq[0].filterwin2k='0'
+dhcp.@dnsmasq[0].localise_queries='1'
+dhcp.@dnsmasq[0].rebind_protection='0'
+dhcp.@dnsmasq[0].rebind_localhost='1'
+dhcp.@dnsmasq[0].local='/lan/'
+dhcp.@dnsmasq[0].domain='lan'
+dhcp.@dnsmasq[0].expandhosts='1'
+dhcp.@dnsmasq[0].nonegcache='0'
+dhcp.@dnsmasq[0].cachesize='1000'
+dhcp.@dnsmasq[0].authoritative='1'
+dhcp.@dnsmasq[0].readethers='1'
+dhcp.@dnsmasq[0].leasefile='/tmp/dhcp.leases'
+dhcp.@dnsmasq[0].resolvfile='/tmp/resolv.conf.d/resolv.conf.auto'
+dhcp.@dnsmasq[0].nonwildcard='1'
+dhcp.@dnsmasq[0].localservice='1'
+dhcp.@dnsmasq[0].ednspacket_max='1232'
+dhcp.@dnsmasq[0].filter_aaaa='0'
+dhcp.@dnsmasq[0].filter_a='0'
+dhcp.@dnsmasq[0].doh_backup_noresolv='1'
+dhcp.@dnsmasq[0].doh_backup_server='127.0.0.1#6053'
+dhcp.@dnsmasq[0].doh_server='127.0.0.1#5053' '127.0.0.1#5054'
+dhcp.@dnsmasq[0].server='127.0.0.1#6053'
+dhcp.@dnsmasq[0].noresolv='1'
+dhcp.lan=dhcp
+dhcp.lan.interface='lan'
+dhcp.lan.start='100'
+dhcp.lan.limit='150'
+dhcp.lan.leasetime='12h'
+dhcp.lan.ra='server'
+dhcp.lan.dhcpv4='server'
+dhcp.lan.dhcpv6='server'
+dhcp.lan.ra_slaac='1'
+dhcp.lan.ra_flags='managed-config' 'other-config'
+dhcp.wan=dhcp
+dhcp.wan.interface='wan'
+dhcp.wan.ignore='1'
+dhcp.odhcpd=odhcpd
+dhcp.odhcpd.maindhcp='0'
+dhcp.odhcpd.loglevel='4'
+dhcp.odhcpd.piodir='/tmp/odhcpd-piodir'
+dhcp.odhcpd.hostsdir='/tmp/hosts'
+dhcp.odhcpd.leasedir='/tmp/odhcpd/leases'
+
+==============================================================================
+[CONFIG] uci_firewall
+$ uci show firewall | head -80
+------------------------------------------------------------------------------
+firewall.@defaults[0]=defaults
+firewall.@defaults[0].syn_flood='1'
+firewall.@defaults[0].input='REJECT'
+firewall.@defaults[0].output='ACCEPT'
+firewall.@defaults[0].forward='REJECT'
+firewall.@zone[0]=zone
+firewall.@zone[0].name='lan'
+firewall.@zone[0].network='lan'
+firewall.@zone[0].input='ACCEPT'
+firewall.@zone[0].output='ACCEPT'
+firewall.@zone[0].forward='ACCEPT'
+firewall.@zone[1]=zone
+firewall.@zone[1].name='wan'
+firewall.@zone[1].network='wan' 'wan6'
+firewall.@zone[1].input='REJECT'
+firewall.@zone[1].output='ACCEPT'
+firewall.@zone[1].forward='DROP'
+firewall.@zone[1].masq='1'
+firewall.@zone[1].mtu_fix='1'
+firewall.@forwarding[0]=forwarding
+firewall.@forwarding[0].src='lan'
+firewall.@forwarding[0].dest='wan'
+firewall.@rule[0]=rule
+firewall.@rule[0].name='Allow-DHCP-Renew'
+firewall.@rule[0].src='wan'
+firewall.@rule[0].proto='udp'
+firewall.@rule[0].dest_port='68'
+firewall.@rule[0].target='ACCEPT'
+firewall.@rule[0].family='ipv4'
+firewall.@rule[1]=rule
+firewall.@rule[1].name='Allow-Ping'
+firewall.@rule[1].src='wan'
+firewall.@rule[1].proto='icmp'
+firewall.@rule[1].icmp_type='echo-request'
+firewall.@rule[1].family='ipv4'
+firewall.@rule[1].target='ACCEPT'
+firewall.@rule[2]=rule
+firewall.@rule[2].name='Allow-IGMP'
+firewall.@rule[2].src='wan'
+firewall.@rule[2].proto='igmp'
+firewall.@rule[2].family='ipv4'
+firewall.@rule[2].target='ACCEPT'
+firewall.@rule[3]=rule
+firewall.@rule[3].name='Allow-DHCPv6'
+firewall.@rule[3].src='wan'
+firewall.@rule[3].proto='udp'
+firewall.@rule[3].dest_ip='fe80::/10'
+firewall.@rule[3].dest_port='546'
+firewall.@rule[3].family='ipv6'
+firewall.@rule[3].target='ACCEPT'
+firewall.@rule[4]=rule
+firewall.@rule[4].name='Allow-MLD'
+firewall.@rule[4].src='wan'
+firewall.@rule[4].proto='icmp'
+firewall.@rule[4].src_ip='fe80::/10'
+firewall.@rule[4].icmp_type='130/0' '131/0' '132/0' '143/0'
+firewall.@rule[4].family='ipv6'
+firewall.@rule[4].target='ACCEPT'
+firewall.@rule[5]=rule
+firewall.@rule[5].name='Allow-ICMPv6-Input'
+firewall.@rule[5].src='wan'
+firewall.@rule[5].proto='icmp'
+firewall.@rule[5].icmp_type='echo-request' 'echo-reply' 'destination-unreachable' 'packet-too-big' 'time-exceeded' 'bad-header' 'unknown-header-type' 'router-solicitation' 'neighbour-solicitation' 'router-advertisement' 'neighbour-advertisement'
+firewall.@rule[5].limit='1000/sec'
+firewall.@rule[5].family='ipv6'
+firewall.@rule[5].target='ACCEPT'
+firewall.@rule[6]=rule
+firewall.@rule[6].name='Allow-ICMPv6-Forward'
+firewall.@rule[6].src='wan'
+firewall.@rule[6].dest='*'
+firewall.@rule[6].proto='icmp'
+firewall.@rule[6].icmp_type='echo-request' 'echo-reply' 'destination-unreachable' 'packet-too-big' 'time-exceeded' 'bad-header' 'unknown-header-type'
+firewall.@rule[6].limit='1000/sec'
+firewall.@rule[6].family='ipv6'
+firewall.@rule[6].target='ACCEPT'
+firewall.@rule[7]=rule
+firewall.@rule[7].name='Allow-IPSec-ESP'
+firewall.@rule[7].src='wan'
+firewall.@rule[7].dest='lan'
+firewall.@rule[7].proto='esp'
+
+==============================================================================
+[CONFIG] etc_config
+$ ls -l /etc/config; echo; ls -l /etc/uci-defaults 2>&1; echo; cat /etc/sysupgrade.conf 2>&1
+------------------------------------------------------------------------------
+-rw-------    1 root     root           331 Dec 12 18:13 adblock
+-rw-------    1 root     root          1240 Dec 13 19:37 dhcp
+-rw-------    1 root     root           286 Dec 12 18:12 dropbear
+-rw-r--r--    1 root     root          4001 Dec 12 18:12 firewall
+-rw-------    1 root     root          2415 Dec 12 18:12 https-dns-proxy
+-rw-rw-r--    1 root     root           790 Dec 12 18:12 luci
+-rw-rw-r--    1 root     root            24 Dec 12 18:12 luci_plugins
+-rw-------    1 root     root           679 Dec 13 19:23 network
+-rw-------    1 root     root           167 Dec 12 18:12 rpcd
+-rw-------    1 root     root           802 Dec 13 19:37 smartdns
+-rw-r--r--    1 root     root           478 Dec 12 18:12 sqm
+-rw-------    1 root     root           391 Dec 12 18:12 system
+-rw-r--r--    1 root     root            73 Dec 12 18:12 ubihealthd
+-rw-r--r--    1 root     root             0 Jan  1  1970 ubootenv
+-rw-------    1 root     root           783 Dec 12 18:12 uhttpd
+-rw-r--r--    1 root     root             0 Dec 12 18:12 wireless
+
+
+## This file contains files and directories that should
+## be preserved during an upgrade.
+
+# /etc/example.conf
+# /etc/openvpn/
+
+==============================================================================
+[CONFIG] pkgs
+$ which opkg apk; echo; (opkg list-installed 2>/dev/null || apk info 2>/dev/null) | head -120
+------------------------------------------------------------------------------
+/usr/bin/apk
+
+adblock
+apk-mbedtls
+ath11k-firmware-ipq5018-qcn6122
+base-files
+busybox
+ca-bundle
+cgi-io
+coreutils
+coreutils-sort
+curl
+dnsmasq-full
+dropbear
+e2fsprogs
+firewall4
+fstools
+fwtool
+gawk
+getrandom
+hostapd-common
+htop
+https-dns-proxy
+ip-tiny
+iperf3
+iw
+jansson4
+jshn
+jsonfilter
+kernel
+kmod-ath
+kmod-ath11k
+kmod-ath11k-ahb
+kmod-cfg80211
+kmod-crypto-aead
+kmod-crypto-ccm
+kmod-crypto-cmac
+kmod-crypto-crc32c
+kmod-crypto-ctr
+kmod-crypto-gcm
+kmod-crypto-geniv
+kmod-crypto-gf128
+kmod-crypto-ghash
+kmod-crypto-hash
+kmod-crypto-hmac
+kmod-crypto-kpp
+kmod-crypto-lib-chacha20
+kmod-crypto-lib-chacha20poly1305
+kmod-crypto-lib-curve25519
+kmod-crypto-lib-poly1305
+kmod-crypto-manager
+kmod-crypto-michael-mic
+kmod-crypto-null
+kmod-crypto-rng
+kmod-crypto-seqiv
+kmod-crypto-sha3
+kmod-crypto-sha512
+kmod-fs-ext4
+kmod-gpio-button-hotplug
+kmod-hwmon-core
+kmod-i2c-core
+kmod-ifb
+kmod-leds-gpio
+kmod-lib-crc-ccitt
+kmod-lib-crc16
+kmod-mac80211
+kmod-nf-conntrack
+kmod-nf-conntrack-netlink
+kmod-nf-flow
+kmod-nf-log
+kmod-nf-nat
+kmod-nf-reject
+kmod-nf-reject6
+kmod-nfnetlink
+kmod-nft-core
+kmod-nft-fib
+kmod-nft-nat
+kmod-nft-offload
+kmod-nls-base
+kmod-ppp
+kmod-pppoe
+kmod-pppox
+kmod-qcom-qmi-helpers
+kmod-qrtr
+kmod-qrtr-smd
+kmod-sched-cake
+kmod-sched-core
+kmod-slhc
+kmod-thermal
+kmod-udptunnel4
+kmod-udptunnel6
+kmod-usb-common
+kmod-usb-core
+kmod-usb-dwc3
+kmod-usb-dwc3-qcom
+kmod-usb-roles
+kmod-usb-xhci-hcd
+kmod-usb3
+kmod-wireguard
+libatomic1
+libblkid1
+libblobmsg-json20261127
+libc
+libcares
+libcomerr0
+libcurl4
+libe2p2
+libev
+libext2fs2
+libgcc1
+libgmp10
+libiperf3
+libiwinfo-data
+libiwinfo20230701
+libjson-c5
+libjson-script20261127
+liblucihttp-ucode
+liblucihttp0
+libmbedtls21
+libmnl0
+libncurses6
+libnetfilter-conntrack3
+
+==============================================================================
+[MISC] interrupts
+$ cat /proc/interrupts
+------------------------------------------------------------------------------
+           CPU0       CPU1       
+ 12:    2950608    4492603 GIC-0  20 Level     arch_timer
+ 15:          0          0 GIC-0 239 Level     bam_dma
+ 16:          0          0 GIC-0 270 Level     bam_dma
+ 17:     355666          0 GIC-0 178 Level     bam_dma
+ 18:          0          0 GIC-0 209 Edge      smp2p-wcss
+ 19:          8          0 GIC-0 139 Level     msm_serial0
+ 20:    2438376          0 GIC-0 133 Level     eth0
+ 21:    1543094          0 GIC-0 141 Level     eth1
+ 22:          0          0 GIC-0  35 Edge      wdt_bark
+ 24:          0          0 GIC-0  39 Level     arch_mem_timer
+ 25:          0          0 GIC-0 216 Edge      4a9000.thermal-sensor
+ 32:          0          0  msmgpio  32 Edge      keys
+ 34:         57          0  msmgpio  34 Edge      keys
+IPI0:      6880      10102       Rescheduling interrupts
+IPI1:    270583    1604176       Function call interrupts
+IPI2:         0          0       CPU stop interrupts
+IPI3:         0          0       CPU stop NMIs
+IPI4:         0          0       Timer broadcast interrupts
+IPI5:         0          1       IRQ work interrupts
+IPI6:         0          0       CPU backtrace interrupts
+IPI7:         0          0       KGDB roundup interrupts
+Err:          0
+
+==============================================================================
+[MISC] iomem
+$ cat /proc/iomem | head -40
+------------------------------------------------------------------------------
+00088000-00088063 : 88000.mdio mdio@88000
+00090000-00090063 : 90000.mdio mdio@90000
+00098000-000987ff : 98000.ethernet-pcs ethernet-pcs@98000
+0009b000-0009b7ff : 9b000.clock-controller clock-controller@9b000
+000a0000-000a0fff : a0000.qfprom qfprom@a0000
+004a8000-004a8fff : 4a9000.thermal-sensor thermal-sensor@4a9000
+004a9000-004a9fff : 4a9000.thermal-sensor thermal-sensor@4a9000
+00704000-00723fff : 704000.dma-controller dma-controller@704000
+01000000-012fffff : 1000000.pinctrl pinctrl@1000000
+01800000-0187ffff : 1800000.clock-controller clock-controller@1800000
+01905000-01924fff : 1905000.hwlock hwlock@1905000
+019475c4-019475c7 : 88000.mdio mdio@88000
+07884000-078a0fff : 7884000.dma-controller dma-controller@7884000
+078af000-078af1ff : msm_serial
+07984000-0799ffff : 7984000.dma-controller dma-controller@7984000
+079b0000-079bffff : 79b0000.spi spi@79b0000
+0b017000-0b01703f : b017000.watchdog watchdog@b017000
+0b111000-0b111fff : b111000.mailbox mailbox@b111000
+0b116000-0b11603f : b116000.clock clock@b116000
+0b121000-0b121fff : arch_mem_timer
+39c00000-39c0ffff : 39c00000.ethernet stmmaceth
+39d00000-39d0ffff : 39d00000.ethernet stmmaceth
+40000000-4a3fffff : System RAM
+  41000000-41c0ffff : Kernel code
+  41c10000-41cfffff : reserved
+  41d00000-41e3ffff : Kernel data
+  4a3f6000-4a3fcfff : reserved
+4a400000-4adfffff : reserved
+4ae00000-4affffff : System RAM
+4b000000-4dffffff : reserved
+4e000000-4fffffff : System RAM
+  4fa00000-4fdfffff : reserved
+  4fe64000-4fee3fff : reserved
+  4fee4000-4ff44fff : reserved
+  4ff45000-4ff6ffff : reserved
+  4ff70000-4ff70fff : reserved
+  4ff71000-4ff81fff : reserved
+  4ff82000-4ffa1fff : reserved
+  4ffa2000-4fffffff : reserved
+
+==============================================================================
+[MISC] gpio
+$ cat /sys/kernel/debug/gpio 2>&1 | head -50
+------------------------------------------------------------------------------
+gpiochip0: 47 GPIOs, parent: platform/1000000.pinctrl, 1000000.pinctrl:
+ gpio0   : in  low  func0 8mA pull down
+ gpio1   : in  low  func0 8mA pull down
+ gpio2   : in  low  func0 8mA pull down
+ gpio3   : in  low  func0 8mA pull down
+ gpio4   : in  high func2 8mA no pull
+ gpio5   : in  high func2 8mA no pull
+ gpio6   : in  low  func2 8mA no pull
+ gpio7   : in  high func2 8mA no pull
+ gpio8   : in  high func2 8mA no pull
+ gpio9   : in  low  func2 8mA no pull
+ gpio10  : out low  func1 2mA no pull
+ gpio11  : out low  func1 2mA no pull
+ gpio12  : in  low  func1 2mA no pull
+ gpio13  : out low  func1 2mA no pull
+ gpio14  : in  low  func0 8mA pull down
+ gpio15  : in  low  func0 8mA pull down
+ gpio16  : in  low  func0 8mA pull down
+ gpio17  : in  low  func0 8mA pull down
+ gpio18  : in  low  func0 8mA pull down
+ gpio19  : in  low  func3 8mA pull down
+ gpio20  : in  low  func0 8mA pull down
+ gpio21  : in  high func0 8mA pull down
+ gpio22  : in  low  func0 8mA pull down
+ gpio23  : in  low  func0 8mA pull down
+ gpio24  : in  low  func0 8mA pull down
+ gpio25  : in  low  func0 8mA pull down
+ gpio26  : out high func0 8mA pull down
+ gpio27  : out high func0 8mA pull down
+ gpio28  : in  high func3 8mA no pull
+ gpio29  : in  high func3 8mA no pull
+ gpio30  : in  low  func0 8mA pull down
+ gpio31  : out high func0 8mA pull down
+ gpio32  : in  high func0 8mA pull up
+ gpio33  : out low  func0 8mA pull down
+ gpio34  : in  high func0 8mA pull up
+ gpio35  : in  high func0 8mA pull down
+ gpio36  : in  low  func1 8mA pull up
+ gpio37  : in  high func1 8mA pull up
+ gpio38  : in  low  func0 8mA pull down
+ gpio39  : in  low  func0 8mA pull down
+ gpio40  : in  high func1 8mA pull down
+ gpio41  : in  low  func0 8mA pull down
+ gpio42  : in  low  func0 8mA pull down
+ gpio43  : in  low  func0 8mA pull down
+ gpio44  : in  low  func0 8mA pull down
+ gpio45  : in  low  func0 8mA pull down
+ gpio46  : in  high func0 8mA pull down
+
+==============================================================================
+[MISC] leds
+$ for l in /sys/class/leds/*; do echo "== $(basename $l)"; cat $l/trigger 2>/dev/null | head -c 200; echo; done
+------------------------------------------------------------------------------
+== green:status
+[none] timer heartbeat default-on netdev
+
+== red:status
+[none] timer heartbeat default-on netdev
+
+
+==============================================================================
+[MISC] buses
+$ lsusb 2>&1 | head -20; echo; ls /sys/bus/usb/devices 2>&1; echo; ls /sys/bus/pci/devices 2>&1; echo; ls /sys/class/bluetooth 2>&1
+------------------------------------------------------------------------------
+ash: line 0: lsusb: not found
+
+
+
+ls: /sys/class/bluetooth: No such file or directory
+
+==============================================================================
+[MISC] bootargs
+$ tr '\0' ' ' < /proc/device-tree/chosen/bootargs 2>/dev/null; echo; tr '\0' ' ' < /proc/device-tree/chosen/stdout-path 2>/dev/null; echo
+------------------------------------------------------------------------------
+console=ttyMSM0,115200n8 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait 
+serial0:115200n8 
+
+==============================================================================
+[MISC] dmesg_full
+$ dmesg
+------------------------------------------------------------------------------
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[    0.000000] Linux version 6.18.67 (cpw@ubuntupc) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-357d8dbb03) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Sat Dec 12 10:12:45 2026
+[    0.000000] Machine model: Unicom VS010
+[    0.000000] OF: reserved mem: 0x000000004a400000..0x000000004a7fffff (4096 KiB) nomap non-reusable tz_apps@4a400000
+[    0.000000] OF: reserved mem: 0x000000004a800000..0x000000004a9fffff (2048 KiB) nomap non-reusable bootloader@4a800000
+[    0.000000] OF: reserved mem: 0x000000004aa00000..0x000000004aafffff (1024 KiB) nomap non-reusable sbl@4aa00000
+[    0.000000] OF: reserved mem: 0x000000004ab00000..0x000000004abfffff (1024 KiB) nomap non-reusable smem@4ab00000
+[    0.000000] OF: reserved mem: 0x000000004ac00000..0x000000004adfffff (2048 KiB) nomap non-reusable tz@4ac00000
+[    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000004a3fffff]
+[    0.000000]   node   0: [mem 0x000000004a400000-0x000000004adfffff]
+[    0.000000]   node   0: [mem 0x000000004ae00000-0x000000004affffff]
+[    0.000000]   node   0: [mem 0x000000004b000000-0x000000004dffffff]
+[    0.000000]   node   0: [mem 0x000000004e000000-0x000000004fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] psci: OSI mode supported.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[    0.000000] percpu: Embedded 20 pages/cpu s44952 r8192 d28776 u81920
+[    0.000000] pcpu-alloc: s44952 r8192 d28776 u81920 alloc=20*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyMSM0,115200n8 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait root=/dev/ubiblock0_1 swiotlb=1 coherent_pool=2M
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 0MB
+[    0.000000] software IO TLB: mapped [mem 0x000000004fe64000-0x000000004fee4000] (0MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x0b00a000-0x0b00aff7], SPI[448:479]
+[    0.000000] GICv2m: range[mem 0x0b00b000-0x0b00bff7], SPI[480:511]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] arch_timer: cp15 timer running at 24.00MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000000] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.000163] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=240000)
+[    0.000183] pid_max: default: 32768 minimum: 301
+[    0.004527] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.004551] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.015522] rcu: Hierarchical SRCU implementation.
+[    0.015536] rcu: 	Max phase no-delay instances is 1000.
+[    0.016167] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.016780] smp: Bringing up secondary CPUs ...
+[    0.017901] Detected VIPT I-cache on CPU1
+[    0.018071] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[    0.018257] smp: Brought up 1 node, 2 CPUs
+[    0.018276] SMP: Total of 2 processors activated.
+[    0.018282] CPU: All CPU(s) started at EL1
+[    0.018289] CPU features: detected: 32-bit EL0 Support
+[    0.018296] CPU features: detected: CRC32 instructions
+[    0.018368] alternatives: applying system-wide alternatives
+[    0.018625] CPU features: emulated: Privileged Access Never (PAN) using TTBR0_EL1 switching
+[    0.018953] Memory: 180652K/262144K available (9152K kernel code, 922K rwdata, 3052K rodata, 960K init, 284K bss, 79756K reserved, 0K cma-reserved)
+[    0.026365] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.026452] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.026576] 29120 pages in range for non-PLT usage
+[    0.026585] 520640 pages in range for PLT usage
+[    0.029042] pinctrl core: initialized pinctrl subsystem
+[    0.034485] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.035630] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.035943] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.036235] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.036842] thermal_sys: Registered thermal governor 'step_wise'
+[    0.037009] cpuidle: using governor menu
+[    0.037378] ASID allocator initialised with 65536 entries
+[    0.041375] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[    0.041410] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[    0.041433] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[    0.041523] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[    0.041601] /soc@0/interrupt-controller@b000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@b000000
+[    0.042396] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[    0.042424] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[    0.042647] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@9b000
+[    0.042792] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[    0.046734] /soc@0/clock-controller@9b000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[    0.046841] /soc@0/ethernet-pcs@98000: Fixed dependency cycle(s) with /soc@0/clock-controller@1800000
+[    0.047091] /soc@0/clock-controller@1800000: Fixed dependency cycle(s) with /soc@0/ethernet-pcs@98000
+[    0.080009] SCSI subsystem initialized
+[    0.080353] usbcore: registered new interface driver usbfs
+[    0.080474] usbcore: registered new interface driver hub
+[    0.080540] usbcore: registered new device driver usb
+[    0.080598] pps_core: LinuxPPS API ver. 1 registered
+[    0.080606] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.080628] PTP clock support registered
+[    0.081042] qcom_scm: convention: smc arm 64
+[    0.084179] clocksource: Switched to clocksource arch_sys_counter
+[    0.088890] NET: Registered PF_INET protocol family
+[    0.089221] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.091410] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.091450] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.091499] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.091535] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    0.091621] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.092114] MPTCP token hash table entries: 256 (order: 1, 6144 bytes, linear)
+[    0.092339] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.092384] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.093039] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.093131] PCI: CLS 0 bytes, default 64
+[    0.096105] workingset: timestamp_bits=46 max_order=16 bucket_order=0
+[    0.096781] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.096799] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.218842] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[    0.220691] msm_serial 78af000.serial: msm_serial: detected port #0
+[    0.220861] msm_serial 78af000.serial: uartclk = 1843199
+[    0.222956] 78af000.serial: ttyMSM0 at MMIO 0x78af000 (irq = 19, base_baud = 115199) is a MSM
+[    0.223113] msm_serial: console setup on port #0
+[    0.223194] printk: legacy console [ttyMSM0] enabled
+[    1.083355] msm_serial: driver initialized
+[    1.097300] loop: module loaded
+[    1.103795] spi-nand spi0.0: dosilicon SPI NAND was found.
+[    1.103848] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.250551] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[    1.250608] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[    1.257176] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[    1.263024] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[    1.270315] i2c_dev: i2c /dev entries driver
+[    1.280940] sdhci: Secure Digital Host Controller Interface driver
+[    1.280996] sdhci: Copyright(c) Pierre Ossman
+[    1.286663] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.291515] qcom_rng e3000.rng: TRNG support not detected
+[    1.298122] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    1.302093] arch-timer-mmio b120000.timer: mmio timer running at 24.00MHz (virt)
+[    1.318411] NET: Registered PF_INET6 protocol family
+[    1.323104] Segment Routing with IPv6
+[    1.325588] In-situ OAM (IOAM) with IPv6
+[    1.329018] NET: Registered PF_PACKET protocol family
+[    1.333449] 8021q: 802.1Q VLAN Support v1.8
+[    1.386617] spi-nand spi0.0: dosilicon SPI NAND was found.
+[    1.386671] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.391746] 18 qcomsmem partitions found on MTD device spi0.0
+[    1.399487] Creating 18 MTD partitions on "spi0.0":
+[    1.404947] 0x000000000000-0x000000080000 : "0:sbl1"
+[    1.411845] 0x000000080000-0x000000100000 : "0:mibib"
+[    1.416959] 0x000000100000-0x000000140000 : "0:bootconfig"
+[    1.421775] 0x000000140000-0x000000180000 : "0:bootconfig1"
+[    1.428245] 0x000000180000-0x000000280000 : "0:qsee"
+[    1.433780] 0x000000280000-0x000000380000 : "0:qsee_1"
+[    1.439081] 0x000000380000-0x0000003c0000 : "0:devcfg"
+[    1.442320] 0x0000003c0000-0x000000400000 : "0:devcfg_1"
+[    1.447706] 0x000000400000-0x000000440000 : "0:cdt"
+[    1.452970] 0x000000440000-0x000000480000 : "0:cdt_1"
+[    1.457664] 0x000000480000-0x000000500000 : "0:appsblenv"
+[    1.463250] 0x000000500000-0x000000640000 : "0:appsbl"
+[    1.470287] 0x000000640000-0x000000780000 : "0:appsbl_1"
+[    1.476077] 0x000000780000-0x000000880000 : "0:art"
+[    1.481028] 0x000000880000-0x000000900000 : "0:training"
+[    1.483750] 0x000003140000-0x000005980000 : "rootfs"
+[    1.565695] mtd: setting mtd15 (rootfs) as root device
+[    1.567119] mtdsplit: no squashfs found in "rootfs"
+[    1.569822] 0x000000900000-0x000003140000 : "rootfs_1"
+[    1.652753] 0x000005980000-0x000007d40000 : "plugins"
+[    1.738416] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ eth_wake_irq not found
+[    1.738475] ipq5018-gmac-dwmac 39c00000.ethernet: IRQ sfty not found
+[    1.746089] ipq5018-gmac-dwmac 39c00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[    1.750898] ipq5018-gmac-dwmac 39c00000.ethernet: 	DWMAC1000
+[    1.758361] ipq5018-gmac-dwmac 39c00000.ethernet: DMA HW capability register supported
+[    1.764082] ipq5018-gmac-dwmac 39c00000.ethernet: RX Checksum Offload Engine supported
+[    1.771849] ipq5018-gmac-dwmac 39c00000.ethernet: COE Type 2
+[    1.779841] ipq5018-gmac-dwmac 39c00000.ethernet: TX Checksum insertion supported
+[    1.785570] ipq5018-gmac-dwmac 39c00000.ethernet: Wake-Up On Lan supported
+[    1.792907] ipq5018-gmac-dwmac 39c00000.ethernet: Enhanced/Alternate descriptors
+[    1.799708] ipq5018-gmac-dwmac 39c00000.ethernet: Enabled extended descriptors
+[    1.807265] ipq5018-gmac-dwmac 39c00000.ethernet: Ring mode enabled
+[    1.814286] ipq5018-gmac-dwmac 39c00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.823657] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ eth_wake_irq not found
+[    1.829172] ipq5018-gmac-dwmac 39d00000.ethernet: IRQ sfty not found
+[    1.837815] ipq5018-gmac-dwmac 39d00000.ethernet: User ID: 0x11, Synopsys ID: 0x37
+[    1.842479] ipq5018-gmac-dwmac 39d00000.ethernet: 	DWMAC1000
+[    1.849891] ipq5018-gmac-dwmac 39d00000.ethernet: DMA HW capability register supported
+[    1.855690] ipq5018-gmac-dwmac 39d00000.ethernet: RX Checksum Offload Engine supported
+[    1.863387] ipq5018-gmac-dwmac 39d00000.ethernet: COE Type 2
+[    1.871304] ipq5018-gmac-dwmac 39d00000.ethernet: TX Checksum insertion supported
+[    1.877111] ipq5018-gmac-dwmac 39d00000.ethernet: Wake-Up On Lan supported
+[    1.884535] ipq5018-gmac-dwmac 39d00000.ethernet: Enhanced/Alternate descriptors
+[    1.891250] ipq5018-gmac-dwmac 39d00000.ethernet: Enabled extended descriptors
+[    1.898818] ipq5018-gmac-dwmac 39d00000.ethernet: Ring mode enabled
+[    1.905843] ipq5018-gmac-dwmac 39d00000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    1.921451] cpufreq: cpufreq_policy_online: CPU0: Running at unlisted initial frequency: 799999 kHz, changing to: 1008000 kHz
+[    1.970661] qca8k 90000.mdio-1:11: configuring for fixed/sgmii link mode
+[    1.978447] qca8k 90000.mdio-1:11: Link is Up - 1Gbps/Full - flow control off
+[    2.055177] qca8k 90000.mdio-1:11 wan (uninitialized): PHY [90000.mdio-1:01] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.125187] qca8k 90000.mdio-1:11 lan1 (uninitialized): PHY [90000.mdio-1:02] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.205178] qca8k 90000.mdio-1:11 lan2 (uninitialized): PHY [90000.mdio-1:03] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.211758] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered promiscuous mode
+[    2.216313] DSA: tree 0 setup
+[    2.223602] ubi0: attaching mtd15
+[    2.578158] ubi0: scanning is finished
+[    2.635360] ubi0: attached mtd15 (name "rootfs", size 40 MiB)
+[    2.635430] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    2.640117] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    2.646950] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    2.653745] ubi0: good PEBs: 322, bad PEBs: 0, corrupted PEBs: 0
+[    2.660543] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+[    2.666785] ubi0: max/mean erase counter: 2/0, WL threshold: 4096, image sequence number: 1797070365
+[    2.673799] ubi0: available PEBs: 0, total reserved PEBs: 322, PEBs reserved for bad PEB handling: 20
+[    2.683138] ubi0: background thread "ubi_bgt0d" started, PID 614
+[    2.693962] block ubiblock0_1: created from ubi0:1(rootfs)
+[    2.698569] clk: Disabling unused clocks
+[    2.704468] check access for rdinit=/init failed: -2, ignoring
+[    2.713525] VFS: Mounted root (squashfs filesystem) readonly on device 254:0.
+[    2.714272] Freeing unused kernel memory: 960K
+[    2.719733] Run /sbin/init as init process
+[    2.723991]   with arguments:
+[    2.723996]     /sbin/init
+[    2.724001]   with environment:
+[    2.724005]     HOME=/
+[    2.724010]     TERM=linux
+[    3.174881] init: Console is alive
+[    3.175250] init: - watchdog -
+[    4.177678] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[    4.279537] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[    4.302904] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[    4.309817] init: - preinit -
+[    4.354226] random: crng init done
+[    6.002444] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[    6.013549] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[    6.016597] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[    6.020675] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[    6.029490] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/sgmii link mode
+[    6.370565] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 1Gbps/Full - flow control off
+[    6.371616] qca8k 90000.mdio-1:11 lan1: configuring for phy/gmii link mode
+[   10.557071] qca8k 90000.mdio-1:11 lan1: Link is Up - 1Gbps/Full - flow control rx/tx
+[   10.646858] UBIFS (ubi0:2): Mounting in unauthenticated mode
+[   10.647129] UBIFS (ubi0:2): background thread "ubifs_bgt0_2" started, PID 799
+[   10.717811] UBIFS (ubi0:2): recovery needed
+[   10.899251] UBIFS (ubi0:2): recovery completed
+[   10.899424] UBIFS (ubi0:2): UBIFS: mounted UBI device 0, volume 2, name "rootfs_data"
+[   10.902621] UBIFS (ubi0:2): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   10.910562] UBIFS (ubi0:2): FS size: 18411520 bytes (17 MiB, 145 LEBs), max 155 LEBs, journal size 1015809 bytes (0 MiB, 7 LEBs)
+[   10.920441] UBIFS (ubi0:2): reserved for root: 869621 bytes (849 KiB)
+[   10.932065] UBIFS (ubi0:2): media format: w5/r0 (latest is w5/r0), UUID 05854BC7-11A6-4DC4-A71E-E7865681529E, small LPT model
+[   10.948973] mount_root: switching to ubifs overlay
+[   10.963716] overlayfs: null uuid detected in lower fs '/', falling back to xino=off,index=off,nfs_export=off.
+[   10.975855] urandom-seed: Seeding with /etc/urandom.seed
+[   11.136349] qca8k 90000.mdio-1:11 lan1: Link is Down
+[   11.149890] procd: - early -
+[   11.150118] procd: - watchdog -
+[   11.772185] procd: - watchdog -
+[   11.775937] procd: - ubus -
+[   11.858787] procd: - init -
+[   12.883273] urngd: v1.0.2 started.
+[   13.106167] kmodloader: loading kernel modules from /etc/modules.d/*
+[   13.444874] GACT probability on
+[   13.446660] Mirror/redirect action on
+[   13.458880] u32 classifier
+[   13.458923]     input device check on
+[   13.460488]     Actions configured
+[   13.483736] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[   13.483785] Backport generated by backports.git v5.15.58-1-198-g2580fa90cb79
+[   13.509573] NET: Registered PF_QIPCRTR protocol family
+[   13.747153] PPP generic driver version 2.4.2
+[   13.749525] NET: Registered PF_PPPOX protocol family
+[   13.754486] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[   13.755453] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[   13.795860] kmodloader: done loading kernel modules from /etc/modules.d/*
+[   22.652174] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Down
+[   22.666976] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[   22.668227] ipq5018-gmac-dwmac 39d00000.ethernet eth1: No Safety Features support found
+[   22.674376] ipq5018-gmac-dwmac 39d00000.ethernet eth1: IEEE 1588-2008 Advanced Timestamp supported
+[   22.682208] ipq5018-gmac-dwmac 39d00000.ethernet eth1: registered PTP clock
+[   22.691015] ipq5018-gmac-dwmac 39d00000.ethernet eth1: configuring for fixed/sgmii link mode
+[   22.702633] ipq5018-gmac-dwmac 39d00000.ethernet eth1: Link is Up - 1Gbps/Full - flow control off
+[   22.706546] qca8k 90000.mdio-1:11 lan1: configuring for phy/gmii link mode
+[   22.780135] br-lan: port 1(lan1) entered blocking state
+[   22.780206] br-lan: port 1(lan1) entered disabled state
+[   22.784427] qca8k 90000.mdio-1:11 lan1: entered allmulticast mode
+[   22.789420] ipq5018-gmac-dwmac 39d00000.ethernet eth1: entered allmulticast mode
+[   22.817292] qca8k 90000.mdio-1:11 lan1: entered promiscuous mode
+[   22.907870] qca8k 90000.mdio-1:11 lan2: configuring for phy/gmii link mode
+[   22.910332] br-lan: port 2(lan2) entered blocking state
+[   22.913660] br-lan: port 2(lan2) entered disabled state
+[   22.918910] qca8k 90000.mdio-1:11 lan2: entered allmulticast mode
+[   22.965741] qca8k 90000.mdio-1:11 lan2: entered promiscuous mode
+[   23.004582] ipq5018-gmac-dwmac 39c00000.ethernet eth0: Register MEM_TYPE_PAGE_POOL RxQ-0
+[   23.086295] ipq5018-gmac-dwmac 39c00000.ethernet eth0: PHY [88000.mdio-1:07] driver [Qualcomm Atheros IPQ5018 internal PHY] (irq=POLL)
+[   23.094339] ipq5018-gmac-dwmac 39c00000.ethernet eth0: No Safety Features support found
+[   23.103664] ipq5018-gmac-dwmac 39c00000.ethernet eth0: IEEE 1588-2008 Advanced Timestamp supported
+[   23.105812] ipq5018-gmac-dwmac 39c00000.ethernet eth0: registered PTP clock
+[   23.114359] ipq5018-gmac-dwmac 39c00000.ethernet eth0: configuring for phy/sgmii link mode
+[   23.148769] br-lan: port 3(eth0) entered blocking state
+[   23.148851] br-lan: port 3(eth0) entered disabled state
+[   23.152919] ipq5018-gmac-dwmac 39c00000.ethernet eth0: entered allmulticast mode
+[   23.159071] ipq5018-gmac-dwmac 39c00000.ethernet eth0: entered promiscuous mode
+[   23.194323] qca8k 90000.mdio-1:11 wan: configuring for phy/gmii link mode
+[   23.387785] br-lan: port 1(lan1) entered disabled state
+[   26.322173] qca8k 90000.mdio-1:11 wan: Link is Up - 1Gbps/Full - flow control rx/tx
+[   26.960007] qca8k 90000.mdio-1:11 lan1: Link is Up - 1Gbps/Full - flow control rx/tx
+[   26.960123] br-lan: port 1(lan1) entered blocking state
+[   29.341513] br-lan: port 1(lan1) entered learning state
+[   29.343139] br-lan: port 1(lan1) entered forwarding state
+[  402.393106] br-lan: port 1(lan1) entered disabled state
+[  402.395366] qca8k 90000.mdio-1:11 lan1: Link is Down
+[  405.833586] ipq5018-gmac-dwmac 39c00000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+[  405.833696] br-lan: port 3(eth0) entered blocking state
+[  408.745414] br-lan: port 3(eth0) entered learning state
+[  408.745716] br-lan: port 3(eth0) entered forwarding state
+
+==============================================================================
+[MISC] logread
+$ logread | tail -n 120
+------------------------------------------------------------------------------
+Sun Dec 13 19:29:39 2026 daemon.info dnsmasq[1]: using 2 more local addresses
+Sun Dec 13 19:29:39 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Sun Dec 13 19:29:39 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Sun Dec 13 19:29:39 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Sun Dec 13 19:29:39 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Sun Dec 13 19:29:39 2026 user.notice https-dns-proxy [3675]: Updating notrack rules ✓
+Sun Dec 13 19:29:39 2026 user.notice https-dns-proxy [3675]: Setting trigger for wan ✓
+Sun Dec 13 19:30:02 2026 daemon.info dnsmasq[1]: inotify: /tmp/hosts/dhcp.cfg01411c new or modified
+Sun Dec 13 19:30:02 2026 daemon.info dnsmasq[1]: inotify: flushed 4 names read from /tmp/hosts/dhcp.cfg01411c
+Sun Dec 13 19:30:02 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Sun Dec 13 19:30:02 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Sun Dec 13 19:30:02 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Sun Dec 13 19:30:02 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Sun Dec 13 19:30:02 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Sun Dec 13 19:30:02 2026 daemon.warn odhcpd[2305]: No default route present, setting ra_lifetime to 0!
+Sun Dec 13 19:30:03 2026 user.notice https-dns-proxy [4408]: Starting https-dns-proxy 2026.05.06-r1 instances ✓✓
+Sun Dec 13 19:30:03 2026 user.notice https-dns-proxy [4408]: Updating notrack rules ✓
+Sun Dec 13 19:30:03 2026 user.notice https-dns-proxy [4408]: Setting trigger for wan ✓
+Sun Dec 13 19:30:06 2026 daemon.info dnsmasq[1]: inotify: /tmp/hosts/odhcpd.hosts.lan new or modified
+Sun Dec 13 19:30:06 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 2 names
+Sun Dec 13 19:30:07 2026 authpriv.info dropbear[4932]: Child connection from 192.168.2.2:59626
+Sun Dec 13 19:30:07 2026 authpriv.notice dropbear[4932]: Password auth succeeded for 'root' from 192.168.2.2:59626
+Sun Dec 13 19:30:10 2026 daemon.notice netifd: Interface 'wan6' is now up
+Sun Dec 13 19:30:11 2026 user.notice firewall: Reloading firewall due to ifup of wan6 (wan)
+Sun Dec 13 19:30:11 2026 daemon.warn odhcpd[2305]: rfc9096: br-lan: piofile updated
+Sun Dec 13 19:30:12 2026 authpriv.info dropbear[4932]: Exit (root) from <192.168.2.2:59626>: Exited normally
+Sun Dec 13 19:31:51 2026 authpriv.info dropbear[5148]: Child connection from 192.168.2.2:59667
+Sun Dec 13 19:31:51 2026 authpriv.notice dropbear[5148]: Password auth succeeded for 'root' from 192.168.2.2:59667
+Sun Dec 13 19:31:51 2026 authpriv.info dropbear[5148]: Exit (root) from <192.168.2.2:59667>: Exited normally
+Sun Dec 13 19:34:57 2026 user.info adblock-4.5.11-r2[2113]: download of 'adguard_tracking' failed, url: https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_trackers_justdomains.txt, rule: feed 1, categories: -, rc: 35
+Sun Dec 13 19:36:10 2026 daemon.notice netifd: Network device 'lan1' link is down
+Sun Dec 13 19:36:10 2026 kern.info kernel: [  402.393106] br-lan: port 1(lan1) entered disabled state
+Sun Dec 13 19:36:10 2026 kern.info kernel: [  402.395366] qca8k 90000.mdio-1:11 lan1: Link is Down
+Sun Dec 13 19:36:11 2026 daemon.notice netifd: bridge 'br-lan' link is down
+Sun Dec 13 19:36:11 2026 daemon.notice netifd: Interface 'lan' has link connectivity loss
+Sun Dec 13 19:36:11 2026 daemon.warn odhcpd[2305]: rfc9096: br-lan: stale fdd4:addf:499f::/64
+Sun Dec 13 19:36:11 2026 daemon.warn odhcpd[2305]: rfc9096: br-lan: stale 2409:8a00:78f0:24b2::/64
+Sun Dec 13 19:36:11 2026 daemon.warn odhcpd[2305]: No default route present, setting ra_lifetime to 0!
+Sun Dec 13 19:36:11 2026 daemon.warn odhcpd[2305]: rfc9096: br-lan: piofile updated
+Sun Dec 13 19:36:11 2026 daemon.info dnsmasq[1]: inotify: /tmp/hosts/odhcpd.hosts.lan new or modified
+Sun Dec 13 19:36:11 2026 daemon.info dnsmasq[1]: inotify: flushed 2 names read from /tmp/hosts/odhcpd.hosts.lan
+Sun Dec 13 19:36:11 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Sun Dec 13 19:36:13 2026 daemon.notice netifd: Network device 'eth0' link is up
+Sun Dec 13 19:36:13 2026 kern.info kernel: [  405.833586] ipq5018-gmac-dwmac 39c00000.ethernet eth0: Link is Up - 1Gbps/Full - flow control rx/tx
+Sun Dec 13 19:36:13 2026 kern.info kernel: [  405.833696] br-lan: port 3(eth0) entered blocking state
+Sun Dec 13 19:36:16 2026 daemon.notice netifd: bridge 'br-lan' link is up
+Sun Dec 13 19:36:16 2026 daemon.notice netifd: Interface 'lan' has link connectivity
+Sun Dec 13 19:36:16 2026 kern.info kernel: [  408.745414] br-lan: port 3(eth0) entered learning state
+Sun Dec 13 19:36:16 2026 kern.info kernel: [  408.745716] br-lan: port 3(eth0) entered forwarding state
+Sun Dec 13 19:36:16 2026 daemon.warn odhcpd[2305]: rfc9096: br-lan: renew 2409:8a00:78f0:24b2::/64
+Sun Dec 13 19:36:16 2026 daemon.warn odhcpd[2305]: rfc9096: br-lan: renew fdd4:addf:499f::/64
+Sun Dec 13 19:36:16 2026 daemon.warn odhcpd[2305]: rfc9096: br-lan: piofile updated
+Sun Dec 13 19:36:26 2026 daemon.info dnsmasq[1]: inotify: /tmp/hosts/odhcpd.hosts.lan new or modified
+Sun Dec 13 19:36:26 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 4 names
+Sun Dec 13 19:36:46 2026 authpriv.info dispatcher.uc: luci: accepted login on / for root from 192.168.2.2
+Sun Dec 13 19:37:37 2026 daemon.info dnsmasq[1]: exiting on receipt of SIGTERM
+Sun Dec 13 19:37:37 2026 daemon.info dnsmasq: jail (4070) exited with exit: 0
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: started, version 2.93 cachesize 1000
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: DNS service limited to local subnets
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: UBus support enabled: connected to system bus
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq-dhcp[1]: DHCP, IP range 192.168.2.100 -- 192.168.2.249, lease time 12h
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using nameserver 192.168.1.1#53
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using nameserver fe80::1%wan#53
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 4 names
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq[1]: exiting on receipt of SIGTERM
+Sun Dec 13 19:37:41 2026 daemon.info dnsmasq: jail (5636) exited with exit: 0
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: started, version 2.93 cachesize 1000
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: DNS service limited to local subnets
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP DHCPv6 no-Lua TFTP conntrack no-ipset nftset auth DNSSEC no-ID loop-detect inotify dumpfile
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: UBus support enabled: connected to system bus
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq-dhcp[1]: DHCP, IP range 192.168.2.100 -- 192.168.2.249, lease time 12h
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using nameserver 127.0.0.1#6053
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 4 names
+Sun Dec 13 19:37:45 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Sun Dec 13 19:37:45 2026 user.info adblock-4.5.11-r2[2113]: blocklist with overall 311 458 blocked domains loaded successfully (Unicom VS010, qualcommax/ipq50xx, OpenWrt SNAPSHOT (r39247-4c0619be56))
+Sun Dec 13 19:38:24 2026 authpriv.info dropbear[5965]: Child connection from 192.168.2.2:59932
+Sun Dec 13 19:38:24 2026 authpriv.notice dropbear[5965]: Password auth succeeded for 'root' from 192.168.2.2:59932
+Sun Dec 13 19:38:24 2026 authpriv.info dropbear[5965]: Exit (root) from <192.168.2.2:59932>: Exited normally
+Sun Dec 13 19:52:16 2026 authpriv.info dropbear[6333]: Child connection from 192.168.2.2:60514
+Sun Dec 13 19:52:16 2026 authpriv.notice dropbear[6333]: Password auth succeeded for 'root' from 192.168.2.2:60514
+Sun Dec 13 19:52:16 2026 authpriv.info dropbear[6333]: Exit (root) from <192.168.2.2:60514>: Exited normally
+Mon Dec 14 07:29:57 2026 daemon.notice netifd: wan (3325): udhcpc: sending renew to server 192.168.1.1
+Mon Dec 14 07:29:57 2026 daemon.notice netifd: wan (3325): udhcpc: lease of 192.168.1.42 obtained from 192.168.1.1, lease time 86400
+Mon Dec 14 09:34:56 2026 user.notice firewall: Reloading firewall due to ifupdate of wan6 (wan)
+Mon Dec 14 15:57:35 2026 authpriv.info dropbear[11735]: Child connection from 192.168.2.2:64967
+Mon Dec 14 15:57:35 2026 authpriv.notice dropbear[11735]: Password auth succeeded for 'root' from 192.168.2.2:64967
+Mon Dec 14 15:57:38 2026 authpriv.info dropbear[11735]: Exit (root) from <192.168.2.2:64967>: Exited normally
+Mon Dec 14 16:00:30 2026 authpriv.info dropbear[11744]: Child connection from 192.168.2.2:65038
+Mon Dec 14 16:00:30 2026 authpriv.notice dropbear[11744]: Password auth succeeded for 'root' from 192.168.2.2:65038
+Mon Dec 14 16:00:30 2026 authpriv.info dropbear[11744]: Exit (root) from <192.168.2.2:65038>: Exited normally
+Mon Dec 14 16:01:05 2026 authpriv.info dropbear[11747]: Child connection from 192.168.2.2:65045
+Mon Dec 14 16:01:05 2026 authpriv.notice dropbear[11747]: Password auth succeeded for 'root' from 192.168.2.2:65045

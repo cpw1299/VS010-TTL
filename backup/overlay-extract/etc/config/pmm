@@ -1,0 +1,19 @@
+config process
+	option name 'ccplat'
+	option restart_cmd '/etc/init.d/ccplat restart'
+	option max_vmsize '8200'
+
+config process
+	option name 'ctcapd'
+	option restart_cmd '/etc/init.d/ctcapd restart'
+	option max_vmsize '8200'
+
+config process
+	option name 'CuInform-inner'
+	option restart_cmd '/etc/init.d/cuinform restart'
+	option max_vmsize '15360'
+
+config process
+	option name 'cuLinkZeroConfig'
+	option restart_cmd '/etc/init.d/cuLinkZeroConfig restart'
+	option max_vmsize '8200'

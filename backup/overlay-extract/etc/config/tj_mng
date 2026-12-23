@@ -1,0 +1,26 @@
+config interface 'remote'
+    option addr "smarthome.online.tj.cn"
+    option port "15684"
+
+config interface 'netquality'
+	option isReport  "1"
+	option reportDuration  "10"
+
+config interface 'upgrade'
+	option url  ""
+	option fileSize  ""
+	option updatePolicy  ""
+	option targetVersion  ""
+	option originalVersion  ""
+	option md5Num  ""
+	option upflag  ""
+
+config interface 'guest_timer'
+	option  ValidTime2g ""
+	option  time2g ""
+	option  ValidTime5g ""
+	option  time5g ""
+
+config interface 'wifi_timer'
+	option  num "1001"
+

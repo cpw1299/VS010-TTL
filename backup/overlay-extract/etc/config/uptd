@@ -1,0 +1,4 @@
+
+config object 'guide'
+	option enable 'no'
+

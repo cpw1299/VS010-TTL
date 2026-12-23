@@ -1,0 +1,357 @@
+
+==============================================================================
+[DT] dt_root
+$ ls -l /proc/device-tree
+------------------------------------------------------------------------------
+lrwxrwxrwx    1 root     root            29 Jan  1  1970 /proc/device-tree -> /sys/firmware/devicetree/base
+
+==============================================================================
+[DT] dt_soc
+$ ls -l /proc/device-tree/soc@0 2>/dev/null | head -60
+------------------------------------------------------------------------------
+-r--r--r--    1 root     root             4 Dec 14 16:01 #address-cells
+-r--r--r--    1 root     root             4 Dec 14 16:01 #size-cells
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 clock-controller@1800000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 clock-controller@9b000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 clock@b116000
+-r--r--r--    1 root     root            11 Dec 14 16:01 compatible
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 crypto@73a000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 dma-controller@704000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 dma-controller@7884000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 dma-controller@7984000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 ethernet-pcs@98000
+drwxr-xr-x    2 root     root             0 Jan  1  1970 ethernet@39c00000
+drwxr-xr-x    3 root     root             0 Jan  1  1970 ethernet@39d00000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 hwlock@1905000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 i2c@78b7000
+drwxr-xr-x    4 root     root             0 Dec 13 19:29 interrupt-controller@b000000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 mailbox@b111000
+drwxr-xr-x    3 root     root             0 Dec 13 19:29 mdio@88000
+drwxr-xr-x    6 root     root             0 Jan  1  1970 mdio@90000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 mmc@7804000
+-r--r--r--    1 root     root             4 Dec 14 16:01 name
+drwxr-xr-x    3 root     root             0 Dec 13 19:29 pcie@80000000
+drwxr-xr-x    3 root     root             0 Dec 13 19:29 pcie@a0000000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 phy@5b000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 phy@5d000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 phy@7e000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 phy@86000
+drwxr-xr-x    9 root     root             0 Dec 13 19:29 pinctrl@1000000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 pwm@1941010
+drwxr-xr-x   15 root     root             0 Jan  1  1970 qfprom@a0000
+-r--r--r--    1 root     root            16 Dec 14 16:01 ranges
+drwxr-xr-x    6 root     root             0 Dec 13 19:29 remoteproc@cd00000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 rng@e3000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 serial@78af000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 serial@78b0000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 spi@78b5000
+drwxr-xr-x    3 root     root             0 Jan  1  1970 spi@79b0000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 syscon@1937000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 thermal-sensor@4a9000
+drwxr-xr-x    9 root     root             0 Dec 13 19:29 timer@b120000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 usb@8a00000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 watchdog@b017000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 wifi@b00a040
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 wifi@b00b040
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 wifi@c000000
+
+==============================================================================
+[DT] dt_reserved
+$ ls -l /proc/device-tree/reserved-memory 2>/dev/null
+------------------------------------------------------------------------------
+-r--r--r--    1 root     root             4 Dec 14 16:01 #address-cells
+-r--r--r--    1 root     root             4 Dec 14 16:01 #size-cells
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 bootloader@4a800000
+-r--r--r--    1 root     root            16 Dec 14 16:01 name
+-r--r--r--    1 root     root             0 Dec 14 16:01 ranges
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 sbl@4aa00000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 smem@4ab00000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 tz@4ac00000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 tz_apps@4a400000
+drwxr-xr-x    2 root     root             0 Dec 13 19:29 wcss@4b000000
+
+==============================================================================
+[DT] dt_find_wifi
+$ find /proc/device-tree -maxdepth 3 -name 'wifi*' -o -maxdepth 3 -name '*wcss*' -o -maxdepth 3 -name '*q6*' 2>/dev/null
+------------------------------------------------------------------------------
+
+==============================================================================
+[DT] dt_dump_wifi
+$ for n in $(find /proc/device-tree -maxdepth 3 \( -name 'wifi*' -o -name '*wcss*' -o -name '*q6*' \) 2>/dev/null); do echo "== $n"; for p in $n/*; do [ -f $p ] && { printf '  %s = ' "$(basename $p)"; tr '\0' ' ' < $p | head -c 160; echo; }; done; done
+------------------------------------------------------------------------------
+
+==============================================================================
+[DT] dt_status_all
+$ for n in $(find /proc/device-tree -maxdepth 3 -type d 2>/dev/null); do if [ -f $n/status ]; then printf '%-60s %s\n' "$n" "$(tr '\0' ' ' < $n/status)"; fi; done | grep -v okay
+------------------------------------------------------------------------------
+
+==============================================================================
+[DT] platform_devs
+$ ls -l /sys/bus/platform/devices | grep -iE 'wcss|wifi|q6|remoteproc|pci|usb|phy'
+------------------------------------------------------------------------------
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 qcom,apss-ipq6018-clk.0.auto -> ../../../devices/platform/soc@0/b111000.mailbox/qcom,apss-ipq6018-clk.0.auto
+lrwxrwxrwx    1 root     root             0 Jan  1  1970 smp2p-wcss -> ../../../devices/platform/smp2p-wcss
+
+==============================================================================
+[DT] drv_ath11k
+$ ls -l /sys/bus/platform/drivers/ath11k 2>&1; echo; ls -l /sys/bus/platform/drivers/qcom-q6-mpd 2>&1; echo; ls -l /sys/bus/platform/drivers/qcom-wcss-secure-pil 2>&1
+------------------------------------------------------------------------------
+--w-------    1 root     root          4096 Dec 14 16:01 bind
+lrwxrwxrwx    1 root     root             0 Dec 14 16:01 module -> ../../../../module/ath11k_ahb
+--w-------    1 root     root          4096 Dec 14 16:01 uevent
+--w-------    1 root     root          4096 Dec 14 16:01 unbind
+
+--w-------    1 root     root          4096 Dec 14 16:01 bind
+--w-------    1 root     root          4096 Dec 14 16:01 uevent
+--w-------    1 root     root          4096 Dec 14 16:01 unbind
+
+--w-------    1 root     root          4096 Dec 14 16:01 bind
+--w-------    1 root     root          4096 Dec 14 16:01 uevent
+--w-------    1 root     root          4096 Dec 14 16:01 unbind
+
+==============================================================================
+[FW] fw_tree
+$ ls -lR /lib/firmware/ath11k 2>&1
+------------------------------------------------------------------------------
+/lib/firmware/ath11k:
+drwxr-xr-x    3 root     root            28 Dec 12 18:12 IPQ5018
+drwxr-xr-x    3 root     root            28 Dec 12 18:12 QCN6122
+
+/lib/firmware/ath11k/IPQ5018:
+drwxr-xr-x    2 root     root           547 Dec 12 18:12 hw1.0
+
+/lib/firmware/ath11k/IPQ5018/hw1.0:
+-rw-r--r--    1 root     root        161358 Dec 12 18:12 Notice.txt
+-rw-r--r--    1 root     root           148 Dec 12 18:12 m3_fw.b00
+-rw-r--r--    1 root     root           136 Dec 12 18:12 m3_fw.b01
+-rw-r--r--    1 root     root        262144 Dec 12 18:12 m3_fw.b02
+-rw-r--r--    1 root     root           201 Dec 12 18:12 m3_fw.flist
+-rw-r--r--    1 root     root           284 Dec 12 18:12 m3_fw.mdt
+-rw-r--r--    1 root     root           916 Dec 12 18:12 q6_fw.b00
+-rw-r--r--    1 root     root           904 Dec 12 18:12 q6_fw.b01
+-rw-r--r--    1 root     root          7552 Dec 12 18:12 q6_fw.b02
+-rw-r--r--    1 root     root        588240 Dec 12 18:12 q6_fw.b03
+-rw-r--r--    1 root     root         92164 Dec 12 18:12 q6_fw.b04
+-rw-r--r--    1 root     root         19652 Dec 12 18:12 q6_fw.b05
+-rw-r--r--    1 root     root          1608 Dec 12 18:12 q6_fw.b07
+-rw-r--r--    1 root     root          4096 Dec 12 18:12 q6_fw.b08
+-rw-r--r--    1 root     root       2408448 Dec 12 18:12 q6_fw.b09
+-rw-r--r--    1 root     root        268164 Dec 12 18:12 q6_fw.b10
+-rw-r--r--    1 root     root        103472 Dec 12 18:12 q6_fw.b11
+-rw-r--r--    1 root     root          7184 Dec 12 18:12 q6_fw.b13
+-rw-r--r--    1 root     root          1724 Dec 12 18:12 q6_fw.b14
+-rw-r--r--    1 root     root          4096 Dec 12 18:12 q6_fw.b15
+-rw-r--r--    1 root     root       2527232 Dec 12 18:12 q6_fw.b16
+-rw-r--r--    1 root     root        373700 Dec 12 18:12 q6_fw.b17
+-rw-r--r--    1 root     root        120416 Dec 12 18:12 q6_fw.b18
+-rw-r--r--    1 root     root         74144 Dec 12 18:12 q6_fw.b20
+-rw-r--r--    1 root     root          9254 Dec 12 18:12 q6_fw.b21
+-rw-r--r--    1 root     root        373700 Dec 12 18:12 q6_fw.b22
+-rw-r--r--    1 root     root        120416 Dec 12 18:12 q6_fw.b23
+-rw-r--r--    1 root     root         74144 Dec 12 18:12 q6_fw.b25
+-rw-r--r--    1 root     root          9254 Dec 12 18:12 q6_fw.b26
+-rw-r--r--    1 root     root          1541 Dec 12 18:12 q6_fw.flist
+-rw-r--r--    1 root     root          1820 Dec 12 18:12 q6_fw.mdt
+
+/lib/firmware/ath11k/QCN6122:
+drwxr-xr-x    2 root     root           120 Dec 12 18:12 hw1.0
+
+/lib/firmware/ath11k/QCN6122/hw1.0:
+-rw-r--r--    1 root     root        161358 Dec 12 18:12 Notice.txt
+-rw-r--r--    1 root     root           148 Dec 12 18:12 m3_fw.b00
+-rw-r--r--    1 root     root           136 Dec 12 18:12 m3_fw.b01
+-rw-r--r--    1 root     root        262144 Dec 12 18:12 m3_fw.b02
+-rw-r--r--    1 root     root           225 Dec 12 18:12 m3_fw.flist
+-rw-r--r--    1 root     root           284 Dec 12 18:12 m3_fw.mdt
+
+==============================================================================
+[FW] fw_sizes
+$ find /lib/firmware -type f -exec ls -l {} \; 2>/dev/null
+------------------------------------------------------------------------------
+-rw-r--r--    1 root     root        161358 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/Notice.txt
+-rw-r--r--    1 root     root           148 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/m3_fw.b00
+-rw-r--r--    1 root     root           136 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/m3_fw.b01
+-rw-r--r--    1 root     root        262144 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/m3_fw.b02
+-rw-r--r--    1 root     root           201 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/m3_fw.flist
+-rw-r--r--    1 root     root           284 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/m3_fw.mdt
+-rw-r--r--    1 root     root           916 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b00
+-rw-r--r--    1 root     root           904 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b01
+-rw-r--r--    1 root     root          7552 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b02
+-rw-r--r--    1 root     root        588240 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b03
+-rw-r--r--    1 root     root         92164 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b04
+-rw-r--r--    1 root     root         19652 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b05
+-rw-r--r--    1 root     root          1608 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b07
+-rw-r--r--    1 root     root          4096 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b08
+-rw-r--r--    1 root     root       2408448 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b09
+-rw-r--r--    1 root     root        268164 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b10
+-rw-r--r--    1 root     root        103472 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b11
+-rw-r--r--    1 root     root          7184 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b13
+-rw-r--r--    1 root     root          1724 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b14
+-rw-r--r--    1 root     root          4096 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b15
+-rw-r--r--    1 root     root       2527232 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b16
+-rw-r--r--    1 root     root        373700 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b17
+-rw-r--r--    1 root     root        120416 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b18
+-rw-r--r--    1 root     root         74144 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b20
+-rw-r--r--    1 root     root          9254 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b21
+-rw-r--r--    1 root     root        373700 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b22
+-rw-r--r--    1 root     root        120416 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b23
+-rw-r--r--    1 root     root         74144 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b25
+-rw-r--r--    1 root     root          9254 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b26
+-rw-r--r--    1 root     root          1541 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.flist
+-rw-r--r--    1 root     root          1820 Dec 12 18:12 /lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.mdt
+-rw-r--r--    1 root     root        161358 Dec 12 18:12 /lib/firmware/ath11k/QCN6122/hw1.0/Notice.txt
+-rw-r--r--    1 root     root           148 Dec 12 18:12 /lib/firmware/ath11k/QCN6122/hw1.0/m3_fw.b00
+-rw-r--r--    1 root     root           136 Dec 12 18:12 /lib/firmware/ath11k/QCN6122/hw1.0/m3_fw.b01
+-rw-r--r--    1 root     root        262144 Dec 12 18:12 /lib/firmware/ath11k/QCN6122/hw1.0/m3_fw.b02
+-rw-r--r--    1 root     root           225 Dec 12 18:12 /lib/firmware/ath11k/QCN6122/hw1.0/m3_fw.flist
+-rw-r--r--    1 root     root           284 Dec 12 18:12 /lib/firmware/ath11k/QCN6122/hw1.0/m3_fw.mdt
+-rw-r--r--    1 root     root          6332 Dec 12 18:12 /lib/firmware/regulatory.db
+
+==============================================================================
+[FW] regdb
+$ ls -l /lib/firmware/regulatory.db* 2>&1; iw reg get 2>&1
+------------------------------------------------------------------------------
+-rw-r--r--    1 root     root          6332 Dec 12 18:12 /lib/firmware/regulatory.db
+global
+country 00: DFS-UNSET
+	(755 - 928 @ 2), (N/A, 20), (N/A), PASSIVE-SCAN
+	(2402 - 2472 @ 40), (N/A, 20), (N/A)
+	(2457 - 2482 @ 20), (N/A, 20), (N/A), AUTO-BW, PASSIVE-SCAN
+	(2474 - 2494 @ 20), (N/A, 20), (N/A), NO-OFDM, PASSIVE-SCAN
+	(5170 - 5250 @ 80), (N/A, 20), (N/A), AUTO-BW
+	(5250 - 5330 @ 80), (N/A, 20), (0 ms), DFS, AUTO-BW, PASSIVE-SCAN
+	(5490 - 5730 @ 160), (N/A, 20), (0 ms), DFS, PASSIVE-SCAN
+	(5735 - 5835 @ 80), (N/A, 20), (N/A), PASSIVE-SCAN
+	(57240 - 63720 @ 2160), (N/A, 0), (N/A)
+
+
+==============================================================================
+[WIFI] wifi_status
+$ wifi status 2>&1; echo; ubus call network.wireless status 2>&1; echo; iwinfo 2>&1 | head -10
+------------------------------------------------------------------------------
+{
+	
+}
+
+{
+	
+}
+
+
+==============================================================================
+[ART] art_head
+$ od -A x -t x1z -N 160 /dev/mtd13ro 2>&1
+------------------------------------------------------------------------------
+ash: line 0: od: not found
+
+==============================================================================
+[MISC] pci_usb_dmesg
+$ dmesg | grep -iE 'pci|usb|xhci|phy' | head -30
+------------------------------------------------------------------------------
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[    0.080353] usbcore: registered new interface driver usbfs
+[    0.080474] usbcore: registered new interface driver hub
+[    0.080540] usbcore: registered new device driver usb
+[    0.093131] PCI: CLS 0 bytes, default 64
+[    2.055177] qca8k 90000.mdio-1:11 wan (uninitialized): PHY [90000.mdio-1:01] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.125187] qca8k 90000.mdio-1:11 lan1 (uninitialized): PHY [90000.mdio-1:02] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    2.205178] qca8k 90000.mdio-1:11 lan2 (uninitialized): PHY [90000.mdio-1:03] driver [Qualcomm Atheros 8337 internal PHY] (irq=POLL)
+[    6.371616] qca8k 90000.mdio-1:11 lan1: configuring for phy/gmii link mode
+[   22.706546] qca8k 90000.mdio-1:11 lan1: configuring for phy/gmii link mode
+[   22.907870] qca8k 90000.mdio-1:11 lan2: configuring for phy/gmii link mode
+[   23.086295] ipq5018-gmac-dwmac 39c00000.ethernet eth0: PHY [88000.mdio-1:07] driver [Qualcomm Atheros IPQ5018 internal PHY] (irq=POLL)
+[   23.114359] ipq5018-gmac-dwmac 39c00000.ethernet eth0: configuring for phy/sgmii link mode
+[   23.194323] qca8k 90000.mdio-1:11 wan: configuring for phy/gmii link mode
+
+==============================================================================
+[MISC] smem_parts
+$ devmem 2>/dev/null; ls /sys/firmware 2>&1; cat /proc/device-tree/reserved-memory/*/reg 2>/dev/null | od -A n -t x1 | head -5
+------------------------------------------------------------------------------
+devicetree
+fdt
+mikrotik
+
+[stderr] ash: line 0: od: not found
+
+==============================================================================
+[MISC] kmod_ath11k
+$ cat /etc/modules.d/ath11k-ahb; echo; ls -l /lib/modules/$(uname -r)/ 2>/dev/null | head
+------------------------------------------------------------------------------
+ath11k_ahb
+
+-rw-r--r--    1 root     root         11160 Dec 12 18:12 act_gact.ko
+-rw-r--r--    1 root     root         18456 Dec 12 18:12 act_mirred.ko
+-rw-r--r--    1 root     root         13264 Dec 12 18:12 act_skbedit.ko
+-rw-r--r--    1 root     root         29080 Dec 12 18:12 aes-ce-blk.ko
+-rw-r--r--    1 root     root          8760 Dec 12 18:12 aes-ce-ccm.ko
+-rw-r--r--    1 root     root          7832 Dec 12 18:12 aes-ce-cipher.ko
+-rw-r--r--    1 root     root         38744 Dec 12 18:12 ath.ko
+-rw-r--r--    1 root     root        801600 Dec 12 18:12 ath11k.ko
+-rw-r--r--    1 root     root         31592 Dec 12 18:12 ath11k_ahb.ko
+-rw-r--r--    1 root     root        647280 Dec 12 18:12 cfg80211.ko
+
+==============================================================================
+[MISC] board_leds_btn
+$ cat /etc/config/luci 2>/dev/null; echo; ls -l /etc/rc.button 2>/dev/null; cat /etc/rc.button/* 2>/dev/null | head -20
+------------------------------------------------------------------------------
+
+config core 'main'
+	option lang 'auto'
+	option mediaurlbase '/luci-static/bootstrap'
+	option resourcebase '/luci-static/resources'
+	option ubuspath '/ubus/'
+	option pollinterval '5'
+
+config internal 'languages'
+	option zh_cn '简体中文 (Simplified Chinese)'
+
+config internal 'sauth'
+	option sessionpath '/tmp/luci-sessions'
+	option sessiontime '3600'
+
+config internal 'ccache'
+	option enable '1'
+
+config internal 'themes'
+	option Bootstrap '/luci-static/bootstrap'
+	option BootstrapDark '/luci-static/bootstrap-dark'
+	option BootstrapLight '/luci-static/bootstrap-light'
+
+config internal 'apply'
+	option rollback '90'
+	option holdoff '4'
+	option timeout '5'
+	option display '1.5'
+
+config internal 'diag'
+	option dns 'openwrt.org'
+	option ping 'openwrt.org'
+	option route 'openwrt.org'
+
+
+-rwxrwxr-x    1 root     root            87 Dec 12 18:12 failsafe
+-rwxrwxr-x    1 root     root            81 Dec 12 18:12 power
+-rwxrwxr-x    1 root     root           134 Dec 12 18:12 reboot
+-rwxrwxr-x    1 root     root           421 Dec 12 18:12 reset
+-rwxrwxr-x    1 root     root           526 Dec 12 18:12 rfkill
+-rwxrwxr-x    1 root     root           133 Dec 12 18:12 wps
+#!/bin/sh
+
+[ "${TYPE}" = "switch" ] || echo ${BUTTON} > /tmp/failsafe_button
+
+return 0
+#!/bin/sh
+
+[ "${ACTION}" = "released" ] || exit 0
+
+exec /sbin/poweroff
+
+return 0
+#!/bin/sh
+
+[ "${ACTION}" = "released" ] || exit 0
+
+if [ "$SEEN" -ge 5 ]
+then
+	echo "REBOOT" > /dev/console
+	sync

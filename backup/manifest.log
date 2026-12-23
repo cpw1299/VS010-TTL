@@ -1,0 +1,29 @@
+
+MTD Name          Backup         Size   OK Note
+--- ----          ------         ----   -- ----
+  0 0_SBL1        raw-mtd      524288 True 
+  1 0_MIBIB       raw-mtd      524288 True 
+  2 0_BOOTCONFIG  raw-mtd      262144 True 
+  3 0_BOOTCONFIG1 raw-mtd      262144 True 
+  4 0_QSEE        raw-mtd     1048576 True 
+  5 0_QSEE_1      raw-mtd     1048576 True 
+  6 0_DEVCFG      raw-mtd      262144 True 
+  7 0_DEVCFG_1    raw-mtd      262144 True 
+  8 0_CDT         raw-mtd      262144 True 
+  9 0_CDT_1       raw-mtd      262144 True 
+ 10 0_APPSBLENV   raw-mtd      524288 True 
+ 11 0_APPSBL      raw-mtd     1310720 True 
+ 12 0_APPSBL_1    raw-mtd     1310720 True 
+ 13 0_ART         raw-mtd     1048576 True 
+ 14 0_TRAINING    raw-mtd      524288 True 
+ 15 rootfs_1      raw-mtd    42205184 True 
+ 16 rootfs        raw-mtd    42205184 True 
+ 17 plugins       raw-mtd    37486592 True 
+ 18 kernel        raw-mtd     4373504 True 
+ 19 wifi_fw       raw-mtd     3575808 True 
+ 20 bt_fw         raw-mtd       18432 True 
+ 21 ubi_rootfs    raw-mtd    15998976 True 
+ 22 rootfs_data   fs-tarball    29056 True UBIFS 挂载 /overlay；归档含 etc/lib/cfg/ini/data 上层
+ 23 cu-apps       fs-tarball  2231355 True UBIFS 挂载 /CuInform；归档 35 项
+
+全部记录 OK

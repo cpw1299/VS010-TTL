@@ -1,0 +1,75 @@
+
+config interface 'loopback'
+	option ifname 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config globals 'globals'
+
+config switch
+	option name 'switch0'
+
+config interface 'lan'
+	option force_link '1'
+	option type 'bridge'
+	option proto 'static'
+	option netmask '255.255.255.0'
+	option igmp_snooping '1'
+	option ip6assign '64'
+	option ip6ifaceid 'eui64'
+	option defaultip '192.168.2.1'
+	option ipaddr '192.168.2.1'
+	option ieee1905managed '1'
+	option ifname 'eth1.102 eth1.103 eth1.104 eth0'
+
+config interface 'wan'
+
+config interface 'wan6'
+	option proto 'dhcpv6'
+	option ifname '@lan'
+
+config telnet 'telnet'
+	option enable '1'
+
+config switch 'switch1'
+	option name 'switch1'
+	option reset '1'
+	option enable_vlan '1'
+
+config switch_ext 'port1_mtu'
+	option device 'switch0'
+	option name 'PortFrameMaxSize'
+	option port_id '1'
+	option frame_max_size '1526'
+
+config switch_ext 'port2_mtu'
+	option device 'switch0'
+	option name 'PortFrameMaxSize'
+	option port_id '2'
+	option frame_max_size '1526'
+
+config switch_vlan 'port2_vlan'
+	option device 'switch1'
+	option vlan '102'
+	option ports '6t 2'
+
+config switch_vlan 'port3_vlan'
+	option device 'switch1'
+	option vlan '103'
+	option ports '6t 3'
+
+config switch_vlan 'port4_vlan'
+	option device 'switch1'
+	option vlan '104'
+	option ports '6t 4'
+
+config system 'login'
+
+config info 'bindcode'
+	option passwd '123456'
+
+config interface 'lan_dhcp'
+	option ifname '@lan'
+	option proto 'dhcp'
+

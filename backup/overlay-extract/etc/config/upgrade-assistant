@@ -1,0 +1,18 @@
+
+config object 'nats_servers'
+	list server_urls 'nats://iaat-tech.com.cn:4222'
+	option username 'router'
+
+config upgrade-assistant 'polling'
+	option interested '0'
+	option period '3600'
+
+config upgrade-assistant 'upgrade'
+	option accepted '0'
+	option need_report_upg_result '0'
+	option defer '0'
+	option pre_swversion 'VS010_V1.0.2_20220217_R2806_Q3'
+	option upg_result '0'
+
+config upgrade-assistant 'last'
+

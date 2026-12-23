@@ -1,0 +1,17 @@
+
+config mcproxy 'mcproxy_file'
+	option disabled '1'
+	option respawn '1'
+	option file '/etc/mcproxy.conf'
+
+config mcproxy 'mcproxy'
+	option disabled '0'
+	option respawn '1'
+	option protocol 'IGMPv3'
+
+config instance
+	option disabled '0'
+	option name 'proxy1'
+	list downstream 'br-lan'
+	option upstream 'eth1.102'
+

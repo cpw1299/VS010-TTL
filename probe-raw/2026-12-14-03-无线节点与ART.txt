@@ -1,0 +1,210 @@
+=== WIFI NODES ===
+
+--- /proc/device-tree/soc@0/wifi@b00a040
+-r--r--r--    1 root     root            18 Dec 14 16:02 compatible
+-r--r--r--    1 root     root             8 Dec 14 16:02 ieee80211-freq-limit
+-r--r--r--    1 root     root           156 Dec 14 16:02 interrupts
+-r--r--r--    1 root     root             5 Dec 14 16:02 name
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,ath11k-fw-memory-mode
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,bdf-addr
+-r--r--r--    1 root     root            13 Dec 14 16:02 qcom,calibration-variant
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,m3-dump-addr
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,rproc
+-r--r--r--    1 root     root            18 Dec 14 16:02 qcom,userpd-subsys-name
+-r--r--r--    1 root     root             8 Dec 14 16:02 reg
+-r--r--r--    1 root     root             9 Dec 14 16:02 status
+
+[stderr]compatible = qcom,qcn6122-wifi 
+ieee80211-freq-limit =  N�0 Wn�
+interrupts =       .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .
+name = wifi 
+qcom,ath11k-fw-memory-mode =    .
+qcom,bdf-addr = M.  
+qcom,calibration-variant = Unicom-VS010 
+qcom,m3-dump-addr = M�  
+qcom,rproc =    6
+qcom,userpd-subsys-name = q6v5_wcss_userpd2 
+reg = . �@    
+status = disabled 
+
+[stderr]
+--- /proc/device-tree/soc@0/wifi@b00b040
+-r--r--r--    1 root     root            18 Dec 14 16:02 compatible
+-r--r--r--    1 root     root           156 Dec 14 16:02 interrupts
+-r--r--r--    1 root     root             5 Dec 14 16:02 name
+-r--r--r--    1 root     root             8 Dec 14 16:02 reg
+-r--r--r--    1 root     root             9 Dec 14 16:02 status
+
+[stderr]compatible = qcom,qcn6122-wifi 
+interrupts =       .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .      .�   .
+name = wifi 
+reg = . �@    
+status = disabled 
+
+[stderr]
+--- /proc/device-tree/soc@0/wifi@c000000
+-r--r--r--    1 root     root            18 Dec 14 16:02 compatible
+-r--r--r--    1 root     root             8 Dec 14 16:02 ieee80211-freq-limit
+-r--r--r--    1 root     root          1065 Dec 14 16:02 interrupt-names
+-r--r--r--    1 root     root           624 Dec 14 16:02 interrupts
+-r--r--r--    1 root     root             5 Dec 14 16:02 name
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,ath11k-fw-memory-mode
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,bdf-addr
+-r--r--r--    1 root     root            13 Dec 14 16:02 qcom,calibration-variant
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,rproc
+-r--r--r--    1 root     root             8 Dec 14 16:02 reg
+-r--r--r--    1 root     root             9 Dec 14 16:02 status
+
+[stderr]compatible = qcom,ipq5018-wifi 
+ieee80211-freq-limit =  $�  %�8
+interrupt-names = misc-pulse1 misc-latch sw-exception watchdog ce0 ce1 ce2 ce3 ce4 ce5 ce6 ce7 ce8 ce9 ce10 ce11 host2wbm-desc-feed host2reo-re-injection host2reo-command host2rxdma-monitor-ring3 host2rxdma-monitor-rin
+interrupts =       .    .      .!   .      ."   .      .#   .      .$   .      .%   .      .&   .      .'   .      .(   .      .)   .      .*   .      .+   .      .,   .      .-   .      ..   .      ./   .      .0
+name = wifi 
+qcom,ath11k-fw-memory-mode =    .
+qcom,bdf-addr = L@  
+qcom,calibration-variant = Unicom-VS010 
+qcom,rproc =    .
+reg = .   .   
+status = disabled 
+
+[stderr]
+=== remoteproc node ===
+-r--r--r--    1 root     root            19 Dec 14 16:02 clock-names
+-r--r--r--    1 root     root            16 Dec 14 16:02 clocks
+-r--r--r--    1 root     root            20 Dec 14 16:02 compatible
+-r--r--r--    1 root     root            93 Dec 14 16:02 firmware-name
+drwxr-xr-x    2 root     root             0 Dec 14 16:02 glink-edge
+-r--r--r--    1 root     root            35 Dec 14 16:02 interrupt-names
+-r--r--r--    1 root     root            64 Dec 14 16:02 interrupts-extended
+-r--r--r--    1 root     root             4 Dec 14 16:02 memory-region
+-r--r--r--    1 root     root            11 Dec 14 16:02 name
+drwxr-xr-x    2 root     root             0 Dec 14 16:02 pd-1
+drwxr-xr-x    2 root     root             0 Dec 14 16:02 pd-2
+drwxr-xr-x    2 root     root             0 Dec 14 16:02 pd-3
+-r--r--r--    1 root     root            14 Dec 14 16:02 qcom,smem-state-names
+-r--r--r--    1 root     root            16 Dec 14 16:02 qcom,smem-states
+-r--r--r--    1 root     root             8 Dec 14 16:02 reg
+-r--r--r--    1 root     root             9 Dec 14 16:02 status
+clock-names = sleep interconnect 
+clocks =    	   [   	   g
+compatible = qcom,ipq5018-q6-mpd 
+firmware-name = ath11k/IPQ5018/hw1.0/q6_fw.mdt ath11k/IPQ5018/hw1.0/m3_fw.mdt ath11k/QCN6122/hw1.0/m3_fw.mdt 
+glink-edge = 
+interrupt-names = wdog fatal ready handover stop-ack 
+interrupts-extended =    .      .#   .   /           /   .       /   .       /   .    
+memory-region =    1
+name = remoteproc 
+pd-1 = 
+pd-2 = 
+pd-3 = 
+qcom,smem-state-names = shutdown stop 
+qcom,smem-states =    0       0   .
+reg = .�   .  
+status = disabled 
+
+[stderr]tr: read error: Is a directory
+tr: read error: Is a directory
+tr: read error: Is a directory
+tr: read error: Is a directory
+
+=== remoteproc children ===
+/proc/device-tree/soc@0/remoteproc@cd00000/glink-edge/:
+-r--r--r--    1 root     root            12 Dec 14 16:02 interrupts
+-r--r--r--    1 root     root             4 Dec 14 16:02 label
+-r--r--r--    1 root     root             8 Dec 14 16:02 mboxes
+-r--r--r--    1 root     root            11 Dec 14 16:02 name
+-r--r--r--    1 root     root             4 Dec 14 16:02 qcom,remote-pid
+
+/proc/device-tree/soc@0/remoteproc@cd00000/pd-1/:
+-r--r--r--    1 root     root            31 Dec 14 16:02 firmware-name
+-r--r--r--    1 root     root            31 Dec 14 16:02 interrupt-names
+-r--r--r--    1 root     root            48 Dec 14 16:02 interrupts-extended
+-r--r--r--    1 root     root             5 Dec 14 16:02 name
+-r--r--r--    1 root     root             4 Dec 14 16:02 phandle
+-r--r--r--    1 root     root            20 Dec 14 16:02 qcom,smem-state-names
+-r--r--r--    1 root     root            24 Dec 14 16:02 qcom,smem-states
+
+/proc/device-tree/soc@0/remoteproc@cd00000/pd-2/:
+-r--r--r--    1 root     root            31 Dec 14 16:02 firmware-name
+-r--r--r--    1 root     root            31 Dec 14 16:02 interrupt-names
+-r--r--r--    1 root     root            48 Dec 14 16:02 interrupts-extended
+-r--r--r--    1 root     root             5 Dec 14 16:02 name
+-r--r--r--    1 root     root             4 Dec 14 16:02 phandle
+-r--r--r--    1 root     root            20 Dec 14 16:02 qcom,smem-state-names
+-r--r--r--    1 root     root            24 Dec 14 16:02 qcom,smem-states
+
+/proc/device-tree/soc@0/remoteproc@cd00000/pd-3/:
+-r--r--r--    1 root     root            31 Dec 14 16:02 firmware-name
+-r--r--r--    1 root     root            31 Dec 14 16:02 interrupt-names
+-r--r--r--    1 root     root            48 Dec 14 16:02 interrupts-extended
+-r--r--r--    1 root     root             5 Dec 14 16:02 name
+-r--r--r--    1 root     root            20 Dec 14 16:02 qcom,smem-state-names
+-r--r--r--    1 root     root            24 Dec 14 16:02 qcom,smem-states
+
+[stderr]
+=== status props of wifi/remoteproc ===
+wifi@b00a040: disabled 
+wifi@b00b040: disabled 
+wifi@c000000: disabled 
+remoteproc@cd00000: disabled 
+
+[stderr]
+=== ART via sftp ===
+/dev/mtd13ro: read 512 bytes
+0000: d8 3d cc a2 dc 7b d8 3d cc a2 dc 7a d8 3d cc a2  |.=...{.=...z.=..|
+0010: dc 7c d8 3d cc a2 dc 7d 00 00 00 00 00 00 00 00  |.|.=...}........|
+0020: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  |................|
+0030: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  |................|
+0040: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  |................|
+0050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  |................|
+0060: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  |................|
+0070: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  |................|
+MAC candidates: d8:3d:cc:a2:dc:7b d8:3d:cc:a2:dc:7a d8:3d:cc:a2:dc:7c d8:3d:cc:a2:dc:7d 00:00:00:00:00:00 00:00:00:00:00:00
+
+=== misc ===
+/usr/bin/hexdump
+
+qcom,ipq5018-wifi.
+
+[stderr]container
+dhcp
+dnsmasq
+dnsmasq.dns
+file
+hostapd
+hostapd-auth
+hotplug.button
+hotplug.dhcp
+hotplug.firmware
+hotplug.ieee80211
+hotplug.iface
+hotplug.leds
+hotplug.neigh
+hotplug.net
+hotplug.ntp
+hotplug.tftp
+iwinfo
+log
+luci
+luci-rpc
+luci.https-dns-proxy
+luci.wireguard
+network
+network.device
+network.interface
+network.interface.lan
+network.interface.loopback
+network.interface.wan
+network.interface.wan6
+
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo: 3393005   29943    0    0    0     0          0         0  3393005   29943    0    0    0     0       0          0
+  eth0: 314029249  785246    0  150    0     0          0         0 443032752  874126    0    0    0     0       0          0
+  eth1: 471565247 1122044    0  918    0     0          0         0 317372334  812381    0    0    0     0       0          0
+   wan: 467130932 1117655    0 295724    0     0          0         0 314932859  808501    0    0    0     0       0          0
+  lan1:  812146    3454    0    3    0     0          0         0   812945    3863    0    4    0     0       0          0
+  lan2:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+br-lan: 299926763  701470    0    0    0     0          0      3041 440288683  804207    0   10    0     0       0          0
+
+[stderr]

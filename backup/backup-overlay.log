@@ -1,0 +1,15 @@
+mtd22_rootfs_data_overlay.tar.gz  29056 bytes
+mtd23_cu-apps.tar.gz  2231355 bytes
+--- 归档内容清单 ---
+tar (child): Cannot connect to D: resolve failed
+
+gzip: stdin: unexpected end of file
+/usr/bin/tar: Child returned status 128
+/usr/bin/tar: Error is not recoverable: exiting now
+--- CuInform 条目数 ---
+tar (child): Cannot connect to D: resolve failed
+
+gzip: stdin: unexpected end of file
+/usr/bin/tar: Child returned status 128
+/usr/bin/tar: Error is not recoverable: exiting now
+0

@@ -1,0 +1,46 @@
+== mtd0 0_SBL1 ==
+size=524288 match=True
+== mtd1 0_MIBIB ==
+size=524288 match=True
+== mtd2 0_BOOTCONFIG ==
+size=262144 match=True
+== mtd3 0_BOOTCONFIG1 ==
+size=262144 match=True
+== mtd4 0_QSEE ==
+size=1048576 match=True
+== mtd5 0_QSEE_1 ==
+size=1048576 match=True
+== mtd6 0_DEVCFG ==
+size=262144 match=True
+== mtd7 0_DEVCFG_1 ==
+size=262144 match=True
+== mtd8 0_CDT ==
+size=262144 match=True
+== mtd9 0_CDT_1 ==
+size=262144 match=True
+== mtd10 0_APPSBLENV ==
+size=524288 match=True
+== mtd11 0_APPSBL ==
+size=1310720 match=True
+== mtd12 0_APPSBL_1 ==
+size=1310720 match=True
+== mtd13 0_ART ==
+size=1048576 match=True
+== mtd14 0_TRAINING ==
+size=524288 match=True
+== mtd15 rootfs_1 ==
+size=42205184 match=True
+== mtd16 rootfs ==
+size=42205184 match=True
+== mtd17 plugins ==
+size=37486592 match=True
+== mtd18 kernel ==
+size=4373504 match=True
+== mtd19 wifi_fw ==
+size=3575808 match=True
+== mtd20 bt_fw ==
+size=18432 match=True
+== mtd21 ubi_rootfs ==
+size=15998976 match=True
+== mtd22 rootfs_data ==
+md5sum: can't open '/dev/mtdblock22': Resource busy

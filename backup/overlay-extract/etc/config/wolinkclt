@@ -1,0 +1,7 @@
+config interface 'remote'
+    option addr  "wifiserver.smartont.net"
+    option port "5683"
+    option activate '0'
+    option login '0'
+    
+

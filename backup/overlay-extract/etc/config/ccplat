@@ -1,0 +1,23 @@
+
+config message 'Head'
+	option cookie '78aec1f3-315b-46c0-a0f7-ade3462cc798'
+
+config message 'Device'
+	option X_CU_LockEnable '0'
+
+config message 'Device_DeviceInfo'
+	option X_CU_FriendlyName '联通路由器'
+
+config message 'Device_Hosts'
+	option X_CU_ReportEventEnable '0'
+
+config ccplat 'config'
+	option enable_http_tls '1'
+	option enable_mqtt_tls '1'
+	option mqtt_cafile '/etc/mosquitto_ssl/cacert.pem'
+	option http_host 'rtm.ossapp.chinaunicom.cn'
+	option http_port '8803'
+
+config ccplat 'debug'
+	option level '6'
+
