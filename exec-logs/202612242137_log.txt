@@ -1,0 +1,338 @@
+root@VS010:~# echo "===== MEMORY ====="
+===== MEMORY =====
+root@VS010:~# free -h
+memory|reserved mem|memory:|cma|wcss|remoteproc'
+
+echo "===== LOADED MODULES ====="
+lsmod
+
+echo "===== DEVICE TREE RESERVED MEMORY ====="
+find /proc/device-tree/reserved-memory -maxdepth 2 -type f 2>/dev/null              total        used        free      shared  buff/cache   available
+Mem:         183348      110960       26148         452       46240       45488
+Swap:             0           0           0
+root@VS010:~# cat /proc/meminfo
+MemTotal:         183348 kB
+MemFree:           26148 kB
+MemAvailable:      45488 kB
+Buffers:               0 kB
+Cached:            38656 kB
+SwapCached:            0 kB
+Active:            26644 kB
+Inactive:          20668 kB
+Active(anon):       9108 kB
+Inactive(anon):        0 kB
+Active(file):      17536 kB
+Inactive(file):    20668 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:          8680 kB
+Mapped:            10272 kB
+Shmem:               452 kB
+KReclaimable:       7584 kB
+Slab:              29652 kB
+SReclaimable:       7584 kB
+SUnreclaim:        22068 kB
+KernelStack:        1404 kB
+PageTables:         1300 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:       91672 kB
+Committed_AS:      15452 kB
+VmallocTotal:   261087232 kB
+VmallocUsed:        9336 kB
+VmallocChunk:          0 kB
+Percpu:              256 kB
+Balloon:               0 kB
+root@VS010:~# 
+root@VS010:~# echo "===== TOP PROCESSES ====="
+===== TOP PROCESSES =====
+root@VS010:~# ps w
+  PID USER       VSZ STAT COMMAND
+    1 root      1712 S    /sbin/procd
+    2 root         0 SW   [kthreadd]
+    3 root         0 SW   [pool_workqueue_]
+    4 root         0 IW<  [kworker/R-rcu_g]
+    5 root         0 IW<  [kworker/R-sync_]
+    6 root         0 IW<  [kworker/R-kvfre]
+    7 root         0 IW<  [kworker/R-slub_]
+    8 root         0 IW<  [kworker/R-netns]
+   13 root         0 IW<  [kworker/R-mm_pe]
+   14 root         0 SW   [ksoftirqd/0]
+   15 root         0 IW   [rcu_sched]
+   16 root         0 SW   [rcu_exp_par_gp_]
+   17 root         0 SW   [rcu_exp_gp_kthr]
+   18 root         0 SW   [migration/0]
+   19 root         0 SW   [cpuhp/0]
+   20 root         0 SW   [cpuhp/1]
+   21 root         0 SW   [migration/1]
+   22 root         0 SW   [ksoftirqd/1]
+   25 root         0 IW<  [kworker/R-inet_]
+   26 root         0 IW   [rcu_tasks_trace]
+   27 root         0 IW<  [kworker/u9:0]
+   30 root         0 SW   [oom_reaper]
+   32 root         0 IW<  [kworker/R-write]
+   33 root         0 SW   [kcompactd0]
+   34 root         0 IW<  [kworker/R-kbloc]
+   35 root         0 SW   [watchdogd]
+   37 root         0 IW<  [kworker/1:1H-kb]
+   45 root         0 SW   [kswapd0]
+   46 root         0 IW<  [kworker/R-kthro]
+  279 root         0 IW<  [kworker/R-mld]
+  280 root         0 IW<  [kworker/R-ipv6_]
+  281 root         0 IW<  [kworker/0:1H-kb]
+  282 root         0 IW<  [kworker/R-dsa_o]
+  444 root         0 SW   [irq/18-smp2p-wc]
+  545 root         0 IW<  [kworker/R-stmma]
+  566 root         0 IW<  [kworker/R-stmma]
+  595 root         0 SW   [irq/26-4a9000.t]
+  598 root         0 SW   [sugov:0]
+  601 root         0 SW   [irq/25-q6v5 wdo]
+  637 root         0 SW   [ubi_bgt0d]
+  649 root         0 SW   [irq/43-keys]
+  650 root         0 SW   [irq/44-keys]
+  675 root         0 IW<  [kworker/0:2H-kb]
+  822 root         0 SW   [ubifs_bgt0_2]
+  931 ubus      1204 S    /sbin/ubusd
+  932 root       932 S    /sbin/askfirst /usr/libexec/login.sh
+  934 root         0 IW<  [kworker/1:2H]
+  968 root      1028 S    /sbin/urngd
+ 1084 root         0 IW<  [kworker/R-cfg80]
+ 1115 root         0 IW<  [kworker/R-ath11]
+ 1116 root         0 IW<  [kworker/R-ath11]
+ 1295 logd      1796 S    /sbin/logd -S 128
+ 1349 root      2876 S    /sbin/rpcd -s /var/run/ubus/ubus.sock -t 30
+ 1629 root      1164 S    /usr/sbin/dropbear -F -P /var/run/dropbear.main.pid -p 22 -K 300 -T 3
+ 1915 root      9300 S    /usr/sbin/smartdns -f -c /var/etc/smartdns/smartdns.conf
+ 1965 root      1524 S    {hostapd} /sbin/ujail -t 5 -n hostapd -U network -G network -C /etc/capabilities/wpad.json -c -A 8 -- /us
+ 1966 root      1524 S    {wpa_supplicant} /sbin/ujail -t 5 -n wpa_supplicant -U network -G network -C /etc/capabilities/wpad.json 
+ 1981 network   4120 S    /usr/sbin/wpa_supplicant -n -s -g /var/run/wpa_supplicant/global
+ 1982 network   4452 S    /usr/sbin/hostapd -s -g /var/run/hostapd/global
+ 2033 root      3496 S    /sbin/netifd -l 2
+ 2223 root      1524 S    {odhcpd} /sbin/ujail -t 5 -n odhcpd -U odhcpd -G odhcpd -C /etc/capabilities/odhcpd.json -c -A 11 -- /usr
+ 2237 odhcpd    1452 S    /usr/sbin/odhcpd -c /var/etc/odhcpd
+ 2347 root      1348 S    /usr/sbin/uhttpd -f -h /www -r VS010 -x /cgi-bin -u /ubus -t 60 -T 30 -k 20 -A 1 -n 3 -N 100 -R -p 0.0.0.
+ 3013 root      1524 S    {ntpd} /sbin/ujail -t 5 -n ntpd -U ntp -G ntp -C /etc/capabilities/ntpd.json -c -u -A 13 -r /bin/ubus -r 
+ 3040 ntp       1340 S    /usr/sbin/ntpd -n -N -S /usr/sbin/ntpd-hotplug -p 0.openwrt.pool.ntp.org -p 1.openwrt.pool.ntp.org -p 2.o
+ 3082 root       956 S    /usr/sbin/ubihealthd -f -d /dev/ubi0
+ 3855 root      1524 S    {dnsmasq} /sbin/ujail -t 5 -n dnsmasq -C /etc/capabilities/dnsmasq.json -u -l -A 17 -r /bin/ubus -r /etc/
+ 3869 dnsmasq   3924 S    /usr/sbin/dnsmasq -C /var/etc/dnsmasq.conf.cfg01411c -k -x /var/run/dnsmasq/dnsmasq.cfg01411c.pid
+11584 root         0 IW   [kworker/1:1-pm]
+13728 root         0 IW   [kworker/0:0-eve]
+16349 root         0 IW   [kworker/1:2-mm_]
+18416 root         0 RW   [kworker/0:1-eve]
+20433 root      1340 S    udhcpc -p /var/run/udhcpc-wan.pid -s /lib/netifd/dhcp.script -f -t 0 -i wan -x hostname:VS010 -x 0x3d:ffb
+20443 root      1176 S    odhcp6c -s /lib/netifd/dhcpv6.script -P0:bc6680c1 -c0004fc6e68ac15a956fb8f35b2748bd8bced -t120 wan
+23058 root         0 IW   [kworker/u8:0-ev]
+23080 root         0 IW   [kworker/u8:4-ev]
+23235 root         0 IW   [kworker/u8:3-ev]
+23268 root         0 IW   [kworker/u8:1-ev]
+23289 root         0 IW   [kworker/u8:2-ev]
+23516 root      1188 R    /usr/sbin/dropbear -F -P /var/run/dropbear.main.pid -p 22 -K 300 -T 3 -2 9
+23517 root      1368 S    -ash
+23526 root      1348 R    ps w
+root@VS010:~# 
+root@VS010:~# echo "===== SLAB ====="
+===== SLAB =====
+root@VS010:~# cat /proc/slabinfo | head -40
+cat: can't open '/proc/slabinfo': No such file or directory
+root@VS010:~# 
+root@VS010:~# echo "===== MEMORY MAP ====="
+===== MEMORY MAP =====
+root@VS010:~# cat /proc/iomem
+00088000-00088063 : 88000.mdio mdio@88000
+00090000-00090063 : 90000.mdio mdio@90000
+00098000-000987ff : 98000.ethernet-pcs ethernet-pcs@98000
+0009b000-0009b7ff : 9b000.clock-controller clock-controller@9b000
+000a0000-000a0fff : a0000.qfprom qfprom@a0000
+004a8000-004a8fff : 4a9000.thermal-sensor thermal-sensor@4a9000
+004a9000-004a9fff : 4a9000.thermal-sensor thermal-sensor@4a9000
+00704000-00723fff : 704000.dma-controller dma-controller@704000
+01000000-012fffff : 1000000.pinctrl pinctrl@1000000
+01800000-0187ffff : 1800000.clock-controller clock-controller@1800000
+01905000-01924fff : 1905000.hwlock hwlock@1905000
+019475c4-019475c7 : 88000.mdio mdio@88000
+07884000-078a0fff : 7884000.dma-controller dma-controller@7884000
+078af000-078af1ff : msm_serial
+07984000-0799ffff : 7984000.dma-controller dma-controller@7984000
+079b0000-079bffff : 79b0000.spi spi@79b0000
+0b017000-0b01703f : b017000.watchdog watchdog@b017000
+0b111000-0b111fff : b111000.mailbox mailbox@b111000
+0b116000-0b11603f : b116000.clock clock@b116000
+0b121000-0b121fff : arch_mem_timer
+39c00000-39c0ffff : 39c00000.ethernet stmmaceth
+39d00000-39d0ffff : 39d00000.ethernet stmmaceth
+40000000-4a3fffff : System RAM
+  41000000-41c0ffff : Kernel code
+  41c10000-41cfffff : reserved
+  41d00000-41e3ffff : Kernel data
+  4a3f6000-4a3fcfff : reserved
+4a400000-4adfffff : reserved
+4ae00000-4affffff : System RAM
+4b000000-4dffffff : reserved
+4e000000-4fffffff : System RAM
+  4fa00000-4fdfffff : reserved
+  4fe64000-4fee3fff : reserved
+  4fee4000-4ff44fff : reserved
+  4ff45000-4ff70fff : reserved
+  4ff71000-4ff81fff : reserved
+  4ff82000-4ffa1fff : reserved
+  4ffa2000-4fffffff : reserved
+root@VS010:~# 
+root@VS010:~# echo "===== RESERVED MEMORY ====="
+===== RESERVED MEMORY =====
+root@VS010:~# dmesg | grep -Ei 'reserved memory|reserved mem|memory:|cma|wcss|remoteproc'
+[    0.000000] OF: reserved mem: 0x000000004a400000..0x000000004a7fffff (4096 KiB) nomap non-reusable tz_apps@4a400000
+[    0.000000] OF: reserved mem: 0x000000004a800000..0x000000004a9fffff (2048 KiB) nomap non-reusable bootloader@4a800000
+[    0.000000] OF: reserved mem: 0x000000004aa00000..0x000000004aafffff (1024 KiB) nomap non-reusable sbl@4aa00000
+[    0.000000] OF: reserved mem: 0x000000004ab00000..0x000000004abfffff (1024 KiB) nomap non-reusable smem@4ab00000
+[    0.000000] OF: reserved mem: 0x000000004ac00000..0x000000004adfffff (2048 KiB) nomap non-reusable tz@4ac00000
+[    0.000000] OF: reserved mem: 0x000000004b000000..0x000000004dffffff (49152 KiB) nomap non-reusable wcss@4b000000
+[    0.018665] Memory: 180652K/262144K available (9152K kernel code, 922K rwdata, 3052K rodata, 960K init, 284K bss, 79756K reserved, 0K cma-reserved)
+[    1.325429] remoteproc remoteproc0: releasing cd00000.remoteproc
+[    1.928222] remoteproc remoteproc0: cd00000.remoteproc is available
+[    1.936638] qcom-q6-mpd cd00000.remoteproc: pd-1 node found
+[    1.943864] remoteproc remoteproc1: pd-1 is available
+[    1.948249] qcom-q6-mpd cd00000.remoteproc: pd-2 node found
+[    1.954748] remoteproc remoteproc2: pd-2 is available
+[    1.958720] qcom-q6-mpd cd00000.remoteproc: pd-3 node found
+[    1.965357] remoteproc remoteproc3: pd-3 is available
+[    2.764799] Freeing unused kernel memory: 960K
+[   13.869284] remoteproc remoteproc2: powering up pd-2
+[   13.907477] remoteproc remoteproc2: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[   13.907553] remoteproc remoteproc0: powering up cd00000.remoteproc
+[   13.915080] remoteproc remoteproc0: Booting fw image ath11k/IPQ5018/hw1.0/q6_fw.mdt, size 1820
+[   16.156083] remoteproc remoteproc0: remote processor cd00000.remoteproc is now up
+[   16.167625] remoteproc remoteproc2: remote processor pd-2 is now up
+root@VS010:~# 
+root@VS010:~# echo "===== LOADED MODULES ====="
+===== LOADED MODULES =====
+root@VS010:~# lsmod
+act_gact               12288  0 
+act_mirred             16384  0 
+act_skbedit            16384  0 
+aes_ce_blk             28672  1 aes_ce_ccm
+aes_ce_ccm             12288  3 
+aes_ce_cipher          12288  2 aes_ce_ccm,aes_ce_blk
+ath11k                495616  1 ath11k_ahb
+ath11k_ahb             24576  0 
+cfg80211              413696  2 ath11k,mac80211
+cls_basic              12288  0 
+cls_flow               20480  0 
+cls_fw                 16384  0 
+cls_matchall           16384  0 
+cls_route              16384  0 
+cls_u32                20480  0 
+cmac                   12288  0 
+compat                 12288  3 ath11k_ahb,mac80211,cfg80211
+crc_ccitt              12288  1 ppp_async
+crc32c_cryptoapi       12288  0 
+drbg                   24576  0 
+dwc3                   53248  1 dwc3_qcom
+dwc3_qcom              16384  0 
+dwc3_qcom_legacy       16384  0 
+em_u32                 12288  0 
+ext4                  454656  0 
+geniv                  12288  1 seqiv
+ghash_ce               16384  0 
+gpio_button_hotplug    16384  0 
+hmac                   16384  0 
+ifb                    12288  0 
+ip6_udp_tunnel         12288  1 wireguard
+jbd2                   73728  1 ext4
+jitterentropy_rng      16384  0 
+leds_gpio              12288  0 
+libchacha              16384  1 libchacha20poly1305
+libchacha20poly1305    12288  1 wireguard
+libcurve25519          32768  1 wireguard
+libpoly1305            16384  1 libchacha20poly1305
+libsha512              24576  1 sha512
+mac80211              794624  1 ath11k
+mbcache                12288  1 ext4
+michael_mic            12288  0 
+nf_conntrack           98304  8 nft_flow_offload,nf_flow_table,nft_redir,nft_nat,nft_masq,nft_ct,nf_nat,nf_conntrack_netlink
+nf_conntrack_netlink   36864  0 
+nf_defrag_ipv4         12288  1 nf_conntrack
+nf_defrag_ipv6         16384  1 nf_conntrack
+nf_flow_table          36864  2 nft_flow_offload,nf_flow_table_inet
+nf_flow_table_inet     12288  0 
+nf_log_syslog          16384  0 
+nf_nat                 36864  4 nft_redir,nft_nat,nft_masq,nft_chain_nat
+nf_reject_ipv4         12288  2 nft_reject_ipv4,nft_reject_inet
+nf_reject_ipv6         12288  2 nft_reject_ipv6,nft_reject_inet
+nf_tables             225280209 nft_flow_offload,nft_fib_inet,nf_flow_table_inet,nf_flow_table,nft_reject_ipv6,nft_reject_ipv4,nft_reject_inet,nft_reject,nft_redir,nft_quota,nft_numgen,nft_nat,nft_masq,nft_log,nft_limit,nft_hash,nft_fib_ipv6,nft_fib_ipv4,nft_fib,nft_ct,nft_chain_nat
+nfnetlink              16384  2 nf_tables,nf_conntrack_netlink
+nft_chain_nat          12288  2 
+nft_ct                 16384  4 
+nft_fib                12288  3 nft_fib_inet,nft_fib_ipv6,nft_fib_ipv4
+nft_fib_inet           12288  0 
+nft_fib_ipv4           12288  1 nft_fib_inet
+nft_fib_ipv6           12288  1 nft_fib_inet
+nft_flow_offload       12288  0 
+nft_hash               12288  0 
+nft_limit              12288  5 
+nft_log                12288  0 
+nft_masq               12288  1 
+nft_nat                12288  0 
+nft_numgen             12288  0 
+nft_quota              12288  0 
+nft_redir              12288  0 
+nft_reject             12288  3 nft_reject_ipv6,nft_reject_ipv4,nft_reject_inet
+nft_reject_inet        12288  2 
+nft_reject_ipv4        12288  0 
+nft_reject_ipv6        12288  0 
+ppp_async              16384  0 
+ppp_generic            40960  3 pppoe,ppp_async,pppox
+pppoe                  24576  0 
+pppox                  12288  1 pppoe
+qmi_helpers            20480  1 ath11k
+qrtr                   28672  3 qrtr_smd
+qrtr_smd               12288  0 
+sch_cake               36864  0 
+sch_hfsc               20480  0 
+sch_htb                28672  0 
+sch_ingress            12288  0 
+sch_tbf                16384  0 
+seqiv                  12288  0 
+sha3_generic           12288  0 
+sha512                 16384  0 
+slhc                   12288  1 ppp_generic
+udp_tunnel             20480  1 wireguard
+wireguard              65536  0 
+xhci_hcd              143360  2 xhci_plat_hcd,xhci_pci
+xhci_pci               16384  0 
+xhci_plat_hcd          12288  0 
+root@VS010:~# 
+root@VS010:~# echo "===== DEVICE TREE RESERVED MEMORY ====="
+===== DEVICE TREE RESERVED MEMORY =====
+root@VS010:~# find /proc/device-tree/reserved-memory -maxdepth 2 -type f 2>/dev/null
+/proc/device-tree/reserved-memory/#address-cells
+/proc/device-tree/reserved-memory/tz_apps@4a400000/reg
+/proc/device-tree/reserved-memory/tz_apps@4a400000/no-map
+/proc/device-tree/reserved-memory/tz_apps@4a400000/name
+/proc/device-tree/reserved-memory/sbl@4aa00000/reg
+/proc/device-tree/reserved-memory/sbl@4aa00000/no-map
+/proc/device-tree/reserved-memory/sbl@4aa00000/name
+/proc/device-tree/reserved-memory/#size-cells
+/proc/device-tree/reserved-memory/tz@4ac00000/reg
+/proc/device-tree/reserved-memory/tz@4ac00000/no-map
+/proc/device-tree/reserved-memory/tz@4ac00000/name
+/proc/device-tree/reserved-memory/ranges
+/proc/device-tree/reserved-memory/smem@4ab00000/compatible
+/proc/device-tree/reserved-memory/smem@4ab00000/reg
+/proc/device-tree/reserved-memory/smem@4ab00000/no-map
+/proc/device-tree/reserved-memory/smem@4ab00000/name
+/proc/device-tree/reserved-memory/smem@4ab00000/hwlocks
+/proc/device-tree/reserved-memory/wcss@4b000000/reg
+/proc/device-tree/reserved-memory/wcss@4b000000/phandle
+/proc/device-tree/reserved-memory/wcss@4b000000/no-map
+/proc/device-tree/reserved-memory/wcss@4b000000/name
+/proc/device-tree/reserved-memory/bootloader@4a800000/reg
+/proc/device-tree/reserved-memory/bootloader@4a800000/no-map
+/proc/device-tree/reserved-memory/bootloader@4a800000/name
+/proc/device-tree/reserved-memory/name
